@@ -80,6 +80,113 @@
   body { background: #fff; }
 }
 
+/* ---------- Perapihan lintas halaman untuk tablet dan ponsel ---------- */
+@media (max-width: 900px) {
+  .pg-container { padding-left: 20px; padding-right: 20px; }
+  .section-head { margin-bottom: 30px; }
+  .card-pad { padding: 20px; }
+  .card-head { padding: 16px 18px; }
+  .hero { min-height: 0; }
+  .hero .pg-container { padding-top: 64px; padding-bottom: 64px; }
+  .cta-band { background-attachment: scroll; }
+}
+
+@media (max-width: 640px) {
+  html, body { max-width: 100%; overflow-x: clip; }
+  .pg-container { padding-left: 16px; padding-right: 16px; }
+  .section-head { margin-bottom: 26px; }
+  .section-head h2 { line-height: 1.2; }
+  .card-pad { padding: 17px; }
+  .card-head { align-items: flex-start; flex-direction: column; gap: 8px; }
+  .hero .pg-container { padding-top: 52px; padding-bottom: 48px; }
+  .hero-kicker { max-width: 100%; border-radius: 14px; font-size: 11.5px; }
+  .hero h1 { font-size: clamp(40px, 13vw, 58px); letter-spacing: -1px; overflow-wrap: anywhere; }
+  .hero .tagline { font-size: 16px; line-height: 1.5; }
+  .hero-desc { font-size: 14.5px; }
+  .hero-actions { flex-direction: column; align-items: stretch; gap: 10px; margin-top: 23px; }
+  .hero-actions .btn { width: 100%; white-space: normal; text-align: center; }
+  .hero-stats { margin-top: 30px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .hero-stat { min-width: 0; }
+  .analytics-grid, .pg-grid, .pg-grid-tight, .stat-grid, .kpi-6 { grid-template-columns: minmax(0, 1fr); }
+  .analytics-tile { min-width: 0; }
+  .feature-more { gap: 8px; }
+  .about-float { max-width: none; }
+  .filter-bar { gap: 10px; }
+  .filter-bar .f-group { min-width: 100%; }
+  .table-wrap { max-width: 100%; }
+  .pg-modal { width: calc(100vw - 24px); max-height: calc(100dvh - 24px); }
+  .pg-modal-body { overflow-y: auto; }
+  .pg-toast-wrap { left: 12px; right: 12px; width: auto; }
+  .pg-toast { width: 100%; }
+}
+
+@media (max-width: 380px) {
+  .pg-container { padding-left: 13px; padding-right: 13px; }
+  .hero-stats { grid-template-columns: 1fr; }
+  .stat-card { align-items: flex-start; }
+  .pg-brand { gap: 8px; font-size: 17px; }
+  .pg-nav-menu { width: min(340px, 92vw); }
+}
+
+/* Navbar bertema memakai transform/backdrop-filter untuk posisi tengah. Keduanya
+   membuat drawer fixed terikat pada kotak navbar sehingga item atas/bawah terpotong. */
+@media (max-width: 1200px) {
+  .pg-nav {
+    position: fixed !important; top: 8px !important;
+    left: 12px !important; right: 12px !important; width: auto !important;
+    margin: 0; transform: none !important; animation: none !important; overflow: visible;
+    backdrop-filter: none !important; -webkit-backdrop-filter: none !important;
+  }
+}
+
+/* Penyesuaian akhir beranda: tema visual dimuat setelah stylesheet ini. */
+@media (max-width: 700px) {
+  body:has(.pg-nav) main { padding-top: 76px !important; }
+  .hero { min-height: auto !important; }
+  .hero .pg-container { width: 100%; max-width: 100%; }
+  .hero-title-editorial {
+    max-width: 100%; font-size: clamp(34px, 11vw, 48px) !important;
+    line-height: 1.02; letter-spacing: -.055em !important; overflow-wrap: normal;
+  }
+  .hero-title-editorial span { display: block; }
+  .hero-kicker { white-space: normal; line-height: 1.45; }
+  .hero .tagline { max-width: 100%; letter-spacing: .045em; }
+  .hero-desc { max-width: 100%; overflow-wrap: anywhere; }
+  .pg-nav-menu {
+    top: 70px; bottom: 12px; height: auto; max-height: calc(100dvh - 82px);
+    padding: 12px 16px 24px !important; gap: 3px;
+    border-radius: 18px; width: min(340px, 90vw);
+    overflow-x: hidden; overflow-y: auto; overscroll-behavior: contain;
+    -webkit-overflow-scrolling: touch; scrollbar-width: thin;
+  }
+  .pg-nav-menu > li { flex: 0 0 auto; }
+  .pg-nav-menu .pg-nav-link { white-space: normal; }
+}
+
+/* Pada layout hamburger, drawer masuk dari kanan dengan ukuran mengikuti viewport. */
+@media (max-width: 1200px) {
+  .pg-nav-menu {
+    position: fixed !important; top: 70px; bottom: auto; height: auto;
+    left: auto !important; right: 12px !important;
+    width: min(340px, calc(100vw - 24px)); max-height: calc(100dvh - 82px);
+    justify-content: flex-start;
+    overflow-x: hidden; overflow-y: auto; overscroll-behavior: contain;
+    -webkit-overflow-scrolling: touch; scrollbar-width: thin;
+    transform: translateX(calc(100% + 24px)) !important;
+    z-index: 1055 !important;
+  }
+  .pg-nav-menu.open { transform: translateX(0) !important; }
+}
+
+@media (max-width: 560px) {
+  .analytics-band .analytics-wide { min-height: 170px; padding: 20px; }
+  .analytics-band .analytics-wide strong {
+    max-width: 100%; font-size: clamp(21px, 6.5vw, 27px) !important;
+    line-height: 1.2; letter-spacing: -.03em;
+  }
+  .analytics-band .analytics-wide .ocean-signal { display: none !important; }
+}
+
 /* ---------- Navbar v2: dropdown bertingkat untuk tablet & ponsel ---------- */
 @media (max-width: 1200px) {
   .pg-nav-inner { justify-content: space-between; gap: 10px; }

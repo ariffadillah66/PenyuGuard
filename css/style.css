@@ -577,6 +577,7 @@ input, select, textarea { font-family: inherit; font-size: inherit; color: inher
 .w-100 { width: 100%; }
 .truncate { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 
+
 /* ---------- Navbar v2: alignment & grouped dropdowns ---------- */
 .pg-nav-inner { gap: 12px; }
 .pg-nav-menu { flex: 1 1 auto; justify-content: flex-end; min-width: 0; }
@@ -592,8 +593,7 @@ input, select, textarea { font-family: inherit; font-size: inherit; color: inher
   transform: translateY(-5px); transition: opacity .18s ease, transform .18s ease, visibility .18s;
   z-index: 1060;
 }
-.pg-nav-group.open .pg-nav-submenu,
-.pg-nav-group:focus-within .pg-nav-submenu { opacity: 1; visibility: visible; transform: translateY(0); }
+.pg-nav-group.open .pg-nav-submenu { opacity: 1; visibility: visible; transform: translateY(0); }
 .pg-nav-sub-link { display: flex; align-items: center; gap: 11px; padding: 11px 12px; border-radius: 9px; color: #3A5560; font-size: 13.5px; font-weight: 600; white-space: nowrap; }
 .pg-nav-sub-link i { width: 17px; text-align: center; color: var(--pg-teal-deep); }
 .pg-nav-sub-link:hover, .pg-nav-sub-link.active { color: var(--pg-navy); background: var(--pg-aqua-soft); }

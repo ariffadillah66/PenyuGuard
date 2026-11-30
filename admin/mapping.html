@@ -2,7 +2,7 @@
 <html lang="id">
 <head>
   <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Data Persebaran — Admin PenyuGuard</title>
+  <title>Data Persebaran, Admin PenyuGuard</title>
   <link rel="icon" type="image/png" href="../assets/logo/penyuguard.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -24,7 +24,7 @@
       <div class="adm-page-head">
         <div>
           <h1>Manajemen Data Persebaran</h1>
-          <p>Kelola titik &amp; zona spasial di sekitar Pulau Rinca — klik peta untuk menambah titik baru.</p>
+          <p>Kelola titik dan area indikatif di sekitar Pulau Rinca. Klik peta untuk menambahkan titik.</p>
         </div>
         <button class="btn btn-primary" id="btn-add-mode"><i class="fa-solid fa-location-crosshairs"></i> Mode Tambah Titik</button>
       </div>
@@ -63,7 +63,7 @@
 
       <div class="note-strip mb-20">
         <i class="fa-solid fa-shield-halved"></i>
-        <span>Lokasi sensitif dengan <code>public_visible = false</code> disembunyikan dari peta publik, dan koordinatnya
+        <span>Lokasi sensitif yang memiliki <code>public_visible = false</code> disembunyikan dari peta publik, dan koordinatnya
         diaproksimasi bila pengaturan "aproksimasi koordinat sensitif" aktif pada halaman Pengaturan.</span>
       </div>
 
@@ -71,9 +71,9 @@
         <div class="card-head">
           <div>
             <h3>Daftar Titik &amp; Zona Spasial</h3>
-            <p>Lokasi spasial: kategori, koordinat, dan status tampil di peta publik.</p>
+            <p>Daftar ini memuat kategori, koordinat, dan pengaturan visibilitas setiap lokasi.</p>
           </div>
-          <span class="badge badge-muted" id="spatial-count">—</span>
+          <span class="badge badge-muted" id="spatial-count"></span>
         </div>
         <div id="tbl-spatial"></div>
       </div>

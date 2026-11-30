@@ -1,5 +1,5 @@
 /* ============================================================
- * PenyuGuard — forgot-password.js
+ * PenyuGuard, forgot-password.js
  * Reset password: tautan email (Supabase) atau reset lokal (demo).
  * ============================================================ */
 (function () {
@@ -15,7 +15,7 @@
         var show = input.type === 'password';
         input.type = show ? 'text' : 'password';
         btn.innerHTML = '<i class="fa-solid ' + (show ? 'fa-eye-slash' : 'fa-eye') + '"></i>';
-        btn.setAttribute('aria-label', show ? 'Sembunyikan password' : 'Tampilkan password');
+        btn.setAttribute('aria-label', show ? 'Sembunyikan kata sandi' : 'Tampilkan kata sandi');
       });
     });
   }
@@ -60,7 +60,7 @@
       hideBox(okBox);
 
       if (!EMAIL_RE.test(email.value.trim())) {
-        PG.showFieldError(email, 'Masukkan format email yang valid.');
+        PG.showFieldError(email, 'Masukkan alamat email dengan format yang benar.');
         return;
       }
 
@@ -68,19 +68,19 @@
       try {
         var res = await PGAuth.resetPassword(email.value.trim());
         if (res && res.demo) {
-          /* Mode demo → tampilkan reset lokal */
+          /* Akun lokal → tampilkan formulir penggantian kata sandi */
           showAlert(errBox, 'alert-warn', 'fa-triangle-exclamation',
-            '<strong>Mode Demonstrasi:</strong> tautan tidak benar-benar dikirim. Gunakan formulir reset lokal di bawah (khusus demonstrasi).');
+            '<strong>Akun tersimpan lokal:</strong> email pemulihan tidak dikirim. Gunakan formulir di bawah untuk mengganti kata sandi akun ini.');
           demoEmail.value = email.value.trim();
           demoStep.style.display = 'block';
           demoStep.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
         } else {
           showAlert(okBox, 'alert-success', 'fa-circle-check',
-            'Tautan pemulihan telah dikirim ke email Anda (periksa juga folder spam).');
+            'Jika email terdaftar, tautan pemulihan telah dikirim. Periksa kotak masuk dan folder spam.');
         }
       } catch (err) {
         showAlert(errBox, 'alert-danger', 'fa-circle-exclamation',
-          PG.util.esc((err && err.message) ? err.message : 'Gagal memproses permintaan reset.'));
+          PG.util.esc((err && err.message) ? err.message : 'Permintaan pemulihan belum dapat diproses. Coba lagi.'));
       } finally {
         setLoading(submit, false);
       }
@@ -96,15 +96,15 @@
 
         var ok = true;
         if (!EMAIL_RE.test(demoEmail.value.trim())) {
-          PG.showFieldError(demoEmail, 'Masukkan format email yang valid.');
+          PG.showFieldError(demoEmail, 'Masukkan alamat email dengan format yang benar.');
           ok = false;
         }
         if (demoPass.value.length < 8) {
-          PG.showFieldError(demoPass, 'Password baru minimal 8 karakter.');
+          PG.showFieldError(demoPass, 'Kata sandi baru minimal 8 karakter.');
           ok = false;
         }
         if (demoConfirm.value !== demoPass.value || !demoConfirm.value) {
-          PG.showFieldError(demoConfirm, 'Konfirmasi password tidak cocok.');
+          PG.showFieldError(demoConfirm, 'Kata sandi dan konfirmasinya belum sama.');
           ok = false;
         }
         if (!ok) return;
@@ -114,13 +114,13 @@
           await PGAuth.demoSetPassword(demoEmail.value.trim(), demoPass.value);
           PG.toast('Kata sandi berhasil diperbarui. Silakan masuk menggunakan kata sandi baru.', 'success');
           showAlert(demoOk, 'alert-success', 'fa-circle-check',
-            'Password untuk <strong>' + PG.util.esc(demoEmail.value.trim()) + '</strong> berhasil diperbarui. ' +
-            '<a href="login.html"><strong>Login sekarang</strong></a>.');
+            'Kata sandi untuk <strong>' + PG.util.esc(demoEmail.value.trim()) + '</strong> berhasil diperbarui. ' +
+            '<a href="login.html"><strong>Masuk sekarang</strong></a>.');
           demoPass.value = '';
           demoConfirm.value = '';
         } catch (err) {
           showAlert(demoErr, 'alert-danger', 'fa-circle-exclamation',
-            PG.util.esc((err && err.message) ? err.message : 'Gagal memperbarui password.'));
+            PG.util.esc((err && err.message) ? err.message : 'Kata sandi belum berhasil diperbarui. Coba lagi.'));
         } finally {
           setLoading(demoSubmit, false);
         }

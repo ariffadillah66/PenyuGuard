@@ -1,5 +1,5 @@
 /* ============================================================
- * PenyuGuard — mapping.js
+ * PenyuGuard, mapping.js
  * Peta publik: perjumpaan penyu dan titik rekomendasi budidaya.
  * Nilai oseanografi pada popup dibaca dari grid lokal; tidak diinterpolasi.
  * ============================================================ */
@@ -10,7 +10,7 @@ document.addEventListener('DOMContentLoaded', async function () {
   var mapEl = document.getElementById('map');
   if (!mapEl) return;
   if (!window.L) {
-    mapEl.innerHTML = '<div style="display:flex;align-items:center;justify-content:center;height:100%;color:#5B7480;font-size:14px;padding:20px;text-align:center">Peta tidak dapat dimuat — pustaka Leaflet tidak tersedia (periksa koneksi).</div>';
+    mapEl.innerHTML = '<div style="display:flex;align-items:center;justify-content:center;height:100%;color:#5B7480;font-size:14px;padding:20px;text-align:center">Peta tidak dapat dimuat, pustaka Leaflet tidak tersedia (periksa koneksi).</div>';
     return;
   }
 
@@ -37,7 +37,7 @@ document.addEventListener('DOMContentLoaded', async function () {
           ? 'Peta memuat ' + sightings.length + ' catatan perjumpaan publik dari Supabase. Asal dan kualitas data tercantum pada jendela informasi.'
           : 'Tabel turtle_sightings di Supabase belum memiliki perjumpaan publik. Data lokal tidak digunakan sebagai pengganti.');
     } else {
-      sourceNote.textContent = 'Mode Demonstrasi: titik perjumpaan berasal dari data contoh. Asal dan kualitas data tercantum pada jendela informasi.';
+      sourceNote.textContent = 'Titik perjumpaan pada tampilan ini berasal dari data contoh. Asal dan kualitas setiap catatan tercantum pada jendela informasi.';
     }
   }
 
@@ -75,7 +75,7 @@ document.addEventListener('DOMContentLoaded', async function () {
   var oceanData = { sst: [], chl: [], chlMonths: [], salinity: [] };
 
   function row(label, value) {
-    return '<div class="pop-row"><b>' + U.esc(label) + '</b><span>' + U.esc(value == null || value === '' ? '—' : String(value)) + '</span></div>';
+    return '<div class="pop-row"><b>' + U.esc(label) + '</b><span>' + U.esc(value == null || value === '' ? 'Tidak tersedia' : String(value)) + '</span></div>';
   }
   function optionalRow(label, value) {
     return value == null || value === '' ? '' : row(label, value);
@@ -119,7 +119,7 @@ document.addEventListener('DOMContentLoaded', async function () {
       ? '<a class="pop-source-link" href="' + U.esc(sourceLink) + '" target="_blank" rel="noopener">Buka observasi iNaturalist #' + U.esc(sourceId) + ' <i class="fa-solid fa-arrow-up-right-from-square"></i></a>'
       : '';
     return '<div class="pop-hero pop-hero-sighting">' +
-      '<span class="pop-kicker"><i class="fa-solid fa-binoculars"></i> ' + (isINaturalist ? 'OBSERVASI iNATURALIST' : 'PERJUMPAAN TERVERIFIKASI') + '</span>' +
+      '<span class="pop-kicker"><i class="fa-solid fa-binoculars"></i> ' + (isINaturalist ? 'OBSERVASI iNATURALIST' : 'CATATAN YANG DISETUJUI') + '</span>' +
       '<div class="pop-title">' + U.esc(s.species || 'Penyu') + '</div>' +
       '<div class="pop-sub"><i class="fa-solid fa-location-dot"></i> ' + U.esc(s.location_name || 'Lokasi tidak dicantumkan') + '</div>' +
       '</div>' + photo + '<div class="pop-data-card">' + details + '</div>' + sourceButton + provenance;
@@ -168,7 +168,7 @@ document.addEventListener('DOMContentLoaded', async function () {
     } else console.warn('[PenyuGuard] Grid klorofil-a tidak tersedia pada halaman peta.');
   }
   function parameterRow(label, result, unit) {
-    var value = result ? result.value.toFixed(2) : '—';
+    var value = result ? result.value.toFixed(2) : 'Tidak tersedia';
     var detail = result ? result.period + ' · grid ' + result.distanceKm.toFixed(1) + ' km' : 'Tidak tersedia pada grid';
     return '<div class="pop-metric"><span class="pop-metric-label">' + U.esc(label) + '</span>' +
       '<strong>' + value + (result ? ' <small>' + U.esc(unit) + '</small>' : '') + '</strong>' +
@@ -190,8 +190,8 @@ document.addEventListener('DOMContentLoaded', async function () {
       function (f, period) { return (f.properties || {})[period]; });
     return '<div class="pop-hero pop-hero-recommendation">' +
       '<span class="pop-kicker"><i class="fa-solid fa-compass"></i> ANALISIS SPASIAL</span>' +
-      '<div class="pop-title">Titik Rekomendasi Budidaya</div>' +
-      '<div class="pop-sub"><i class="fa-solid fa-location-dot"></i> Titik ' + U.esc(p.CID != null ? '#' + p.CID : 'rekomendasi') + '</div>' +
+      '<div class="pop-title">Titik Kajian Budidaya (Indikatif)</div>' +
+      '<div class="pop-sub"><i class="fa-solid fa-location-dot"></i> Titik ' + U.esc(p.CID != null ? '#' + p.CID : 'kajian') + '</div>' +
       '</div>' +
       '<div class="pop-section-title"><i class="fa-solid fa-water"></i> Parameter oseanografi</div>' +
       '<div class="pop-metrics">' +
@@ -206,8 +206,8 @@ document.addEventListener('DOMContentLoaded', async function () {
     var p = properties || {};
     return '<div class="pop-hero pop-hero-zone">' +
       '<span class="pop-kicker"><i class="fa-solid fa-water"></i> AREA KAJIAN</span>' +
-      '<div class="pop-title">Zona Potensial Budidaya</div>' +
-      '<div class="pop-sub">Zona indikatif dari data spasial</div>' +
+      '<div class="pop-title">Area Kajian Budidaya (Indikatif)</div>' +
+      '<div class="pop-sub">Batas area mengikuti data spasial dan belum menunjukkan kelayakan final.</div>' +
       '</div><div class="pop-data-card">' +
       optionalRow('ID fitur', p.OBJECTID != null ? p.OBJECTID : p.Id) +
       optionalRow('Kode grid', p.gridcode) +
@@ -293,7 +293,7 @@ document.addEventListener('DOMContentLoaded', async function () {
       if (!coords) return;
       var key = 'recommendations:' + item.id;
       markerByKey[key] = item.layer;
-      add('Titik Rekomendasi Budidaya #' + item.id, 'Titik Rekomendasi Budidaya', coords.lat, coords.lng, key);
+      add('Titik kajian budidaya (indikatif) #' + item.id, 'Titik kajian budidaya', coords.lat, coords.lng, key);
     });
     if (showZones) zoneFeatures.forEach(function (item) {
       var center = item.layer && item.layer.getBounds ? item.layer.getBounds().getCenter() : null;
@@ -384,7 +384,7 @@ document.addEventListener('DOMContentLoaded', async function () {
       rebuild();
     } catch (error) {
       setCount('import-recommendations', 'gagal dimuat');
-      console.warn('[PenyuGuard] Titik rekomendasi gagal dimuat:', error);
+      console.warn('[PenyuGuard] Titik kajian indikatif gagal dimuat:', error);
     }
   }
 

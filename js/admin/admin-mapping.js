@@ -1,7 +1,7 @@
 /* ============================================================
- * PenyuGuard Admin — admin-mapping.js
+ * PenyuGuard Admin, admin-mapping.js
  * Manajemen Data Persebaran: peta Leaflet + CRUD spatial_locations
- * (mode demonstrasi — data tersimpan lokal)
+ * (mode demonstrasi, data tersimpan lokal)
  * ============================================================ */
 (function () {
   'use strict';
@@ -19,13 +19,13 @@
     hotspot: { label: 'Titik Perjumpaan Berulang', badge: 'badge-info', color: '#D9FF47' }
   };
 
-  function typeMeta(t) { return TYPE_META[t] || { label: t || '-', badge: 'badge-muted', color: '#9DB2BC' }; }
+  function typeMeta(t) { return TYPE_META[t] || { label: t || 'Tidak tersedia', badge: 'badge-muted', color: '#9DB2BC' }; }
 
   function initMap() {
     map = L.map('admin-map', { zoomControl: true }).setView([-8.72, 119.70], 11);
     L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', {
       maxZoom: 19,
-      attribution: 'Tiles &copy; Esri — Sources: Esri, TomTom, Garmin, FAO, NOAA, USGS, and the GIS User Community'
+      attribution: 'Tiles &copy; Esri, Sources: Esri, TomTom, Garmin, FAO, NOAA, USGS, and the GIS User Community'
     }).addTo(map);
 
     layerSpatial = L.layerGroup().addTo(map);
@@ -83,7 +83,7 @@
           '<div class="pop-sub">' + U.esc(r.report_no || '') + ' • ' + U.fmtDateShort(r.date) + '</div>' +
           '<div class="pop-row"><b>Lokasi</b><span>' + U.esc(r.location_name) + '</span></div>' +
           '<div class="pop-row"><b>Kondisi</b><span>' + U.esc(r.condition) + '</span></div>' +
-          '<div class="pop-note">Titik pengamatan (read-only) — kelola melalui menu Data Penyu.</div>'
+          '<div class="pop-note">Titik pengamatan (read-only), kelola melalui menu Data Penyu.</div>'
         );
         mk.addTo(layerSightings);
       });
@@ -100,14 +100,14 @@
     var html =
       '<form id="sp-form" class="form-grid">' +
       '  <div class="field span-2"><label>Nama Lokasi <span class="req">*</span></label>' +
-      '    <input class="input" name="name" required value="' + U.esc(row ? row.name : '') + '" placeholder="mis. Zona Potensial Interaksi — Loh Wenci"></div>' +
+      '    <input class="input" name="name" required value="' + U.esc(row ? row.name : '') + '" placeholder="mis. Zona Potensial Interaksi, Loh Wenci"></div>' +
       '  <div class="field"><label>Kategori <span class="req">*</span></label>' +
       '    <select class="select" name="type">' +
       Object.keys(TYPE_META).map(function (k) {
         return '<option value="' + k + '"' + (type === k ? ' selected' : '') + '>' + TYPE_META[k].label + '</option>';
       }).join('') +
       '    </select></div>' +
-      '  <div class="field"><label>Radius (m — untuk zona)</label>' +
+      '  <div class="field"><label>Radius (m, untuk zona)</label>' +
       '    <input class="input" name="radius_m" type="number" min="0" step="50" value="' + (row && row.radius_m ? row.radius_m : 1500) + '"></div>' +
       '  <div class="field"><label>Latitude <span class="req">*</span></label>' +
       '    <input class="input" name="lat" type="number" step="any" required value="' + lat + '"></div>' +
@@ -116,7 +116,7 @@
       '  <div class="field span-2"><label>Deskripsi</label>' +
       '    <textarea class="textarea" name="description" rows="3" placeholder="Keterangan singkat titik/zona…">' + U.esc(row ? row.description || '' : '') + '</textarea></div>' +
       '  <div class="field span-2"><label class="checkbox"><input type="checkbox" name="public_visible"' + (!row || row.public_visible ? ' checked' : '') + '>' +
-      '    <span>Tampilkan di peta publik <small class="text-muted">(nonaktifkan untuk lokasi sensitif — koordinat tidak dipublikasikan)</small></span></label></div>' +
+      '    <span>Tampilkan di peta publik <small class="text-muted">(nonaktifkan untuk lokasi sensitif, koordinat tidak dipublikasikan)</small></span></label></div>' +
       '</form>';
     var m = PG.ui.openModal({
       title: isEdit ? 'Edit Titik/Zona Spasial' : 'Tambah Titik/Zona Spasial',
@@ -188,7 +188,7 @@
         '<td><strong>' + U.esc(r.name) + '</strong></td>' +
         '<td><span class="badge ' + tm.badge + '"><i class="fa-solid fa-circle" style="font-size:6px"></i> ' + U.esc(tm.label) + '</span></td>' +
         '<td>' + Number(r.lat).toFixed(5) + ', ' + Number(r.lng).toFixed(5) + '</td>' +
-        '<td>' + (r.radius_m > 0 ? U.fmtNum(r.radius_m) + ' m' : '—') + '</td>' +
+        '<td>' + (r.radius_m > 0 ? U.fmtNum(r.radius_m) + ' m' : 'Tidak tersedia') + '</td>' +
         '<td>' + (r.public_visible ? '<span class="badge badge-success">Publik</span>' : '<span class="badge badge-danger">Sensitif</span>') + '</td>' +
         '<td><div class="cell-actions" style="justify-content:flex-end">' +
         '<button class="btn btn-ghost" data-edit title="Edit"><i class="fa-solid fa-pen"></i></button>' +

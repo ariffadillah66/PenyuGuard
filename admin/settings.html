@@ -2,7 +2,7 @@
 <html lang="id">
 <head>
   <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Pengaturan — Admin PenyuGuard</title>
+  <title>Pengaturan, Admin PenyuGuard</title>
   <link rel="icon" type="image/png" href="../assets/logo/penyuguard.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -22,7 +22,7 @@
       <div class="adm-page-head">
         <div>
           <h1>Pengaturan</h1>
-          <p>Atur identitas situs, kebijakan publikasi, koneksi data, dan penyimpanan demo lokal.</p>
+          <p>Kelola identitas situs, aturan publikasi laporan, koneksi penyimpanan, dan catatan lokal di peramban ini.</p>
         </div>
         <span class="badge badge-info adm-demo-chip"><i class="fa-solid fa-database"></i> Memeriksa penyimpanan…</span>
       </div>
@@ -67,7 +67,7 @@
               <label for="set-publication_mode">Mode Publikasi Laporan Disetujui</label>
               <select class="select" id="set-publication_mode">
                 <option value="manual">Laporan disetujui langsung diteruskan ke data utama</option>
-                <option value="hold">Laporan disetujui ditahan — tidak otomatis diteruskan</option>
+                <option value="hold">Laporan disetujui ditahan, tidak otomatis diteruskan</option>
               </select>
               <span class="hint">Mode ini menentukan perilaku tombol "Setujui &amp; Terbitkan" pada halaman Verifikasi Laporan.</span>
             </div>
@@ -78,31 +78,31 @@
         <!-- 3. Integrasi Backend -->
         <div class="card">
           <div class="card-head">
-            <div><h3><i class="fa-solid fa-plug"></i> Integrasi Backend</h3><p>Status koneksi Supabase</p></div>
+            <div><h3><i class="fa-solid fa-plug"></i> Koneksi Penyimpanan</h3><p>Status koneksi Supabase</p></div>
           </div>
           <div class="card-pad" id="set-integrasi">
             <div class="alert alert-info"><i class="fa-solid fa-circle-notch fa-spin"></i><span>Memeriksa konfigurasi…</span></div>
           </div>
         </div>
 
-        <!-- 4. Zona Data Demo -->
+        <!-- 4. Data lokal -->
         <div class="card">
           <div class="card-head">
-            <div><h3><i class="fa-solid fa-triangle-exclamation"></i> Reset Demo Lokal</h3><p>Hanya menghapus data demo pada browser ini</p></div>
+            <div><h3><i class="fa-solid fa-triangle-exclamation"></i> Hapus data lokal</h3><p>Menghapus catatan contoh dan sesi di peramban ini</p></div>
           </div>
           <div class="card-pad">
             <div class="alert alert-warn mb-16">
               <i class="fa-solid fa-triangle-exclamation"></i>
-              <span><strong>Reset demo lokal</strong> menghapus data demo dan sesi yang tersimpan pada browser ini. Data pada Supabase tidak dihapus.</span>
+              <span>Tindakan ini menghapus catatan contoh dan sesi yang tersimpan di peramban ini. Data pada penyimpanan bersama tidak dihapus.</span>
             </div>
-            <button class="btn btn-danger" id="set-reset-demo"><i class="fa-solid fa-arrows-rotate"></i> Reset Data Demonstrasi</button>
+            <button class="btn btn-danger" id="set-reset-demo"><i class="fa-solid fa-arrows-rotate"></i> Hapus data lokal</button>
           </div>
         </div>
       </div>
 
       <div class="note-strip mt-20">
         <i class="fa-solid fa-circle-info"></i>
-        <span>Periksa badge penyimpanan sebelum mengubah data. Catatan demo lokal, laporan masyarakat, observasi eksternal, dan data penelitian harus dibedakan berdasarkan asal serta status verifikasinya.</span>
+        <span>Catatan contoh, laporan masyarakat, observasi iNaturalist, dan data penelitian memiliki asal yang berbeda. Asal setiap catatan perlu tetap dicantumkan.</span>
       </div>
     </main>
     <footer class="adm-footer" id="adm-footer"></footer>

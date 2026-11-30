@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Laporkan Penyu — PenyuGuard</title>
-  <meta name="description" content="Kirim laporan perjumpaan penyu atau penyu terdampar di sekitar Pulau Rinca untuk diverifikasi petugas.">
+  <title>Laporkan Penyu, PenyuGuard</title>
+  <meta name="description" content="Catat perjumpaan penyu atau kejadian penyu terdampar di sekitar Pulau Rinca. Laporan masuk ke antrean untuk ditinjau petugas.">
   <link rel="icon" type="image/png" href="../assets/logo/penyuguard.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -23,8 +23,7 @@
     <div class="pg-container">
       <span class="badge"><i class="fa-solid fa-bullhorn"></i> Pelaporan Publik</span>
       <h1>Laporkan Penyu</h1>
-      <p>Setiap perjumpaan penyu berharga bagi pemetaan persebaran. Isi formulir di bawah dengan jujur dan lengkap —
-      petugas kami akan memverifikasi setiap laporan sebelum dipublikasikan.</p>
+      <p>Catat waktu, lokasi, kondisi penyu, dan hal yang Anda amati. Petugas akan meninjau laporan sebelum memutuskan apakah laporan dapat disetujui dan ditampilkan kepada publik.</p>
     </div>
   </section>
 
@@ -33,7 +32,7 @@
 
       <div class="alert alert-info mb-20" style="max-width:760px;margin-left:auto;margin-right:auto">
         <i class="fa-solid fa-circle-info"></i>
-        <span>Semua laporan masuk <strong>antrean verifikasi operator/admin</strong>. Laporan baru
+        <span>Laporan baru masuk ke <strong>antrean pemeriksaan petugas</strong>. Laporan baru
         <strong>TIDAK langsung tampil</strong> di peta &amp; statistik publik sebelum berstatus
         <strong>Disetujui</strong>.</span>
       </div>
@@ -103,7 +102,7 @@
                 <option value="Penyu Lekang">Penyu Lekang</option>
                 <option value="Penyu Tempayan">Penyu Tempayan</option>
               </select>
-              <span class="hint">Pilih "Tidak diketahui" bila ragu — petugas membantu identifikasi dari foto.</span>
+              <span class="hint">Pilih "Tidak diketahui" bila ragu, petugas membantu identifikasi dari foto.</span>
             </div>
           </div>
 
@@ -122,11 +121,22 @@
 
           <div class="field">
             <label>Foto Dokumentasi <span class="hint" style="font-weight:500">(opsional, dianjurkan)</span></label>
+            <div class="report-photo-modes" role="group" aria-label="Cara menambahkan foto">
+              <button type="button" class="chip active" id="photo-mode-upload"><i class="fa-solid fa-upload"></i> Pilih Berkas</button>
+              <button type="button" class="chip" id="photo-mode-camera"><i class="fa-solid fa-camera"></i> Kamera</button>
+            </div>
             <div class="file-drop" id="photo-drop">
-              <i class="fa-solid fa-camera"></i>
-              <h4>Klik atau seret foto ke sini</h4>
+              <i class="fa-solid fa-cloud-arrow-up"></i>
+              <h4>Pilih foto atau seret berkas ke area ini</h4>
               <p>JPG / PNG / WebP • maksimal 5 MB</p>
-              <input type="file" id="photo-input" accept="image/*">
+              <input type="file" id="photo-input" accept="image/*" capture="environment">
+            </div>
+            <div class="report-camera" id="photo-camera" hidden>
+              <video id="photo-camera-video" autoplay playsinline aria-label="Tampilan kamera untuk foto penyu"></video>
+              <div class="report-camera-actions">
+                <button type="button" class="btn btn-teal btn-sm" id="photo-camera-capture"><i class="fa-solid fa-camera"></i> Ambil Foto</button>
+                <button type="button" class="btn btn-ghost btn-sm" id="photo-camera-close"><i class="fa-solid fa-xmark"></i> Tutup Kamera</button>
+              </div>
             </div>
             <div class="field-error" id="photo-error"></div>
             <div id="photo-preview" hidden class="mt-8">
@@ -159,13 +169,13 @@
           </div>
           <h4 style="font-size:21px">Laporan Berhasil Dikirim!</h4>
           <p style="font-size:14.5px">Simpan nomor laporan berikut untuk memantau status verifikasi.</p>
-          <div style="font-family:var(--pg-font-head);font-weight:800;font-size:30px;color:var(--pg-teal-deep);letter-spacing:.5px" id="success-report-no">—</div>
+          <div style="font-family:var(--pg-font-head);font-weight:800;font-size:30px;color:var(--pg-teal-deep);letter-spacing:.5px" id="success-report-no"></div>
         </div>
 
         <div class="alert alert-info mt-12" style="text-align:left">
           <i class="fa-solid fa-clock"></i>
-          <span>Laporan berstatus <strong>Menunggu Verifikasi</strong>. Laporan Anda sedang diperiksa operator/admin dan
-          <strong>belum tampil di peta &amp; statistik publik</strong> sebelum berstatus Disetujui. Status dapat dipantau
+          <span>Status laporan: <strong>Menunggu Verifikasi</strong>. Petugas sedang meninjau laporan ini. Laporan
+          <strong>belum tampil di peta atau ringkasan publik</strong> sebelum berstatus Disetujui. Status dapat dipantau
           di halaman <a href="my-reports.html">Riwayat Laporan</a>.</span>
         </div>
 
@@ -185,19 +195,19 @@
         <div class="pg-grid-tight">
           <div class="insight-card">
             <i class="fa-solid fa-arrows-left-right-to-line"></i>
-            <div><h4>Jaga Jarak</h4><p>Jarak aman minimal 3–5 meter dari penyu. Jangan mengejar atau mengepung.</p></div>
+            <div><h4>Jaga Jarak</h4><p>Jaga jarak dan jangan mengejar atau mengepung penyu.</p></div>
           </div>
           <div class="insight-card">
             <i class="fa-solid fa-hand"></i>
-            <div><h4>Jangan Menyentuh</h4><p>Jangan mengangkat, membalik, ataupun menunggangi penyu — termasuk tukik.</p></div>
+            <div><h4>Jangan Menyentuh</h4><p>Jangan menyentuh, mengangkat, membalik, atau menunggangi penyu maupun tukik.</p></div>
           </div>
           <div class="insight-card">
             <i class="fa-solid fa-camera-retro"></i>
-            <div><h4>Foto Tanpa Flash</h4><p>Gunakan cahaya alami; flash &amp; lampu mengganggu penyu bertelur dan tukik.</p></div>
+            <div><h4>Foto Tanpa Flash</h4><p>Hindari lampu dan lampu kilat, terutama di sekitar penyu bertelur dan tukik.</p></div>
           </div>
           <div class="insight-card">
             <i class="fa-solid fa-location-crosshairs"></i>
-            <div><h4>Koordinat Akurat</h4><p>Gunakan tombol "Ambil Lokasi Saya" saat berada di titik kejadian, atau catat koordinat GPS.</p></div>
+            <div><h4>Koordinat Tercatat</h4><p>Gunakan tombol "Ambil Lokasi Saya" di lokasi kejadian, atau masukkan koordinat GPS yang tercatat.</p></div>
           </div>
         </div>
       </div>

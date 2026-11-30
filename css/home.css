@@ -25,7 +25,6 @@
   font-family: var(--pg-font-head); font-size: clamp(17px, 2.3vw, 22px); font-weight: 600;
   color: rgba(255,255,255,.92); font-style: italic; margin-bottom: 18px;
 }
-.hero .tagline::before, .hero .tagline::after { content: '—'; opacity: .5; margin: 0 10px; font-style: normal; }
 .hero-desc { max-width: 660px; color: rgba(255,255,255,.85); font-size: 16px; line-height: 1.75; }
 .hero-actions { display: flex; gap: 14px; margin-top: 32px; flex-wrap: wrap; }
 .hero-stats {
@@ -52,7 +51,6 @@
   .hero-stats { gap: 11px; }
   .hero-stat { padding: 14px; }
   .hero-stat .hs-value { font-size: 22px; }
-  .hero .tagline::before, .hero .tagline::after { display: none; }
 }
 
 /* ---------- Tentang ---------- */

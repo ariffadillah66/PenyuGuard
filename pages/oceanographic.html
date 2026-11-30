@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Analisis Oseanografi — PenyuGuard</title>
-  <meta name="description" content="Analisis SST, klorofil-a (CHL), dan salinitas untuk kawasan Rinca.">
+  <title>Analisis Oseanografi, PenyuGuard</title>
+  <meta name="description" content="Telusuri SST, klorofil-a, dan salinitas untuk periode dan wilayah yang memiliki sumber data.">
   <link rel="icon" type="image/png" href="../assets/logo/penyuguard.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -29,7 +29,7 @@
       <p>Pantau suhu permukaan laut (SST), klorofil-a (CHL-a), dan salinitas sebagai gambaran kondisi perairan.
       Setiap parameter hanya ditampilkan untuk periode dan wilayah yang memiliki sumber data.</p>
       <div class="mt-16" style="display:flex;gap:8px;flex-wrap:wrap">
-        <a class="chip" href="#sst-map-shell">SST</a><a class="chip" href="#parameter-ocean">CHL &amp; Salinitas</a><a class="chip" href="#habitat-suitability">Kesesuaian Habitat</a>
+        <a class="chip" href="#sst-map-shell">SST</a><a class="chip" href="#parameter-ocean">CHL &amp; Salinitas</a><a class="chip" href="#habitat-suitability">Indeks Kesesuaian Perairan</a>
       </div>
     </div>
   </section>
@@ -69,14 +69,14 @@
       <div class="chart-duo-eq">
         <div class="chart-card">
           <h3>SST Bulanan</h3>
-          <p class="chart-sub">SST minimum, rata-rata, dan maksimum (°C) pada rentang filter terpilih — data bulanan yang diimpor.</p>
+          <p class="chart-sub">SST minimum, rata-rata, dan maksimum (°C) pada rentang filter terpilih, data bulanan yang diimpor.</p>
           <div class="chart-box" style="--h:300px"><canvas id="ch-sst-monthly"></canvas></div>
         </div>
         <div class="chart-card">
           <h3>Perbandingan SST dengan Jumlah Perjumpaan Penyu</h3>
           <p class="chart-sub" style="margin-bottom:10px">Setiap titik = satu bulan (gabungan seluruh tahun): SST rata-rata bulanan vs jumlah perjumpaan pada bulan yang sama.</p>
           <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px">
-            <span class="corr-badge" id="sst-corr"><i class="fa-solid fa-braille"></i> Korelasi Pearson r = –</span>
+            <span class="corr-badge" id="sst-corr"><i class="fa-solid fa-braille"></i> Korelasi Pearson, menunggu data</span>
             <span class="badge badge-muted"><i class="fa-solid fa-circle-info"></i> Korelasi ≠ hubungan sebab-akibat</span>
           </div>
           <div class="chart-box" style="--h:262px"><canvas id="ch-sst-scatter"></canvas></div>
@@ -101,7 +101,7 @@
           <h5>SST MUR (°C)</h5>
           <div class="lg-scale" style="background:linear-gradient(90deg,#2455D6,#20B8D5,#35B86B,#F2D43D,#F28C28,#D92727)"></div>
           <div class="lg-row" style="justify-content:space-between">
-            <span id="lg-min">–</span><span id="lg-max">–</span>
+            <span id="lg-min"></span><span id="lg-max"></span>
           </div>
           <div class="lg-row"><i class="fa-solid fa-circle-info"></i><span>Data grid spasial MUR</span></div>
         </div>
@@ -156,14 +156,14 @@
           <div class="salinity-map-stage">
             <div id="salinity-map" class="pg-map" style="--map-h:360px;height:360px"></div>
             <div class="filter-bar salinity-map-filter" aria-label="Periode data salinitas"><div class="f-group"><label for="sal-year">Tahun tersedia</label><select id="sal-year" class="select"></select></div><div class="f-group"><label for="sal-month">Bulan tersedia</label><select id="sal-month" class="select"></select></div></div>
-            <div class="map-legend" id="salinity-legend"><h5>Salinitas (PSU)</h5><div class="lg-scale" style="background:linear-gradient(90deg,#2455D6,#D92727)"></div><div class="lg-row" style="justify-content:space-between"><span id="salinity-lg-min">–</span><span id="salinity-lg-max">–</span></div></div>
+            <div class="map-legend" id="salinity-legend"><h5>Salinitas (PSU)</h5><div class="lg-scale" style="background:linear-gradient(90deg,#2455D6,#D92727)"></div><div class="lg-row" style="justify-content:space-between"><span id="salinity-lg-min"></span><span id="salinity-lg-max"></span></div></div>
           </div>
           <p id="salinity-map-count" class="text-xs text-muted" style="padding:6px 12px"></p>
         </div>
       </div>
       <div class="filter-bar" style="margin-top:18px" aria-label="Filter nilai klorofil-a dan salinitas">
-        <div class="f-group"><label for="f-chl-min">CHL minimum (mg/m³)</label><input type="number" step="0.01" id="f-chl-min" class="input" placeholder="Min"></div>
-        <div class="f-group"><label for="f-chl-max">CHL maksimum (mg/m³)</label><input type="number" step="0.01" id="f-chl-max" class="input" placeholder="Maks"></div>
+        <div class="f-group"><label for="f-chl-min">Klorofil-a minimum (mg/m³)</label><input type="number" step="0.01" id="f-chl-min" class="input" placeholder="Min"></div>
+        <div class="f-group"><label for="f-chl-max">Klorofil-a maksimum (mg/m³)</label><input type="number" step="0.01" id="f-chl-max" class="input" placeholder="Maks"></div>
         <div class="f-group"><label for="f-sal-min">Salinitas minimum (PSU)</label><input type="number" step="0.1" id="f-sal-min" class="input" placeholder="Min"></div>
         <div class="f-group"><label for="f-sal-max">Salinitas maksimum (PSU)</label><input type="number" step="0.1" id="f-sal-max" class="input" placeholder="Maks"></div>
       </div>
@@ -176,8 +176,8 @@
     <div class="pg-container">
       <div class="section-head-left">
         <span class="kicker">Ringkasan kondisi perairan</span>
-        <h2>Kondisi Perairan yang Terkait dengan Catatan Penyu</h2>
-        <p id="gam-intro">Model membandingkan catatan perjumpaan penyu dengan kondisi perairan Rinca. Kisaran berikut merangkum pola yang muncul; ini bukan batas kebutuhan biologis atau bukti bahwa penyu memilih kondisi tersebut.</p>
+        <h2>Pola Catatan Perjumpaan dan Kondisi Perairan</h2>
+        <p id="gam-intro">Model membandingkan catatan iNaturalist dengan kondisi perairan pada data yang tersedia. Kurva menunjukkan pola model, bukan kebutuhan biologis, preferensi, atau peluang keberadaan penyu.</p>
       </div>
       <div class="gam-status" id="gam-status" role="status" aria-live="polite">Memuat ringkasan model…</div>
       <div class="gam-summary-grid" id="gam-summary-grid"></div>
@@ -195,7 +195,7 @@
         </div>
       </details>
       <article class="gam-panel gam-map-panel">
-        <div class="gam-map-heading"><div><h3>Peta Indeks Kesesuaian Perairan</h3><p>Skor relatif model pada grid yang memiliki ketiga parameter lingkungan.</p></div><span id="gam-map-count" class="gam-map-count"></span></div>
+        <div class="gam-map-heading"><div><h3>Peta Skor Relatif Model</h3><p>Skor relatif model pada sel grid dengan nilai untuk ketiga parameter. Skor ini bukan peluang keberadaan penyu atau penetapan habitat.</p></div><span id="gam-map-count" class="gam-map-count"></span></div>
         <div id="habitat-suitability-map" class="gam-map" role="application" aria-label="Peta kesesuaian habitat penyu"></div>
         <div class="gam-legend" aria-label="Legenda tingkat kesesuaian"><span><i class="gam-dot high"></i>Sangat Sesuai (&gt; 0,70)</span><span><i class="gam-dot medium"></i>Cukup Sesuai (0,40–0,70)</span><span><i class="gam-dot low"></i>Kurang Sesuai (&lt; 0,40)</span></div>
       </article>

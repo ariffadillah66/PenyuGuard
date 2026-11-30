@@ -1,5 +1,5 @@
 /* ============================================================
- * PenyuGuard — js/admin/data-management.js
+ * PenyuGuard, js/admin/data-management.js
  * Mesin CRUD generik + inisialisasi halaman manajemen data:
  * turtles, oceanographic (SST), education.
  * ------------------------------------------------------------
@@ -28,12 +28,12 @@
       fmtDate: function (iso) {
         if (!iso) return '-';
         var d = new Date(iso);
-        return isNaN(d) ? '-' : d.toLocaleDateString('id-ID', { day: 'numeric', month: 'long', year: 'numeric' });
+        return isNaN(d) ? 'Tidak tersedia' : d.toLocaleDateString('id-ID', { day: 'numeric', month: 'long', year: 'numeric' });
       },
       fmtDateShort: function (iso) {
         if (!iso) return '-';
         var d = new Date(iso);
-        return isNaN(d) ? '-' : d.toLocaleDateString('id-ID', { day: '2-digit', month: 'short', year: 'numeric' });
+        return isNaN(d) ? 'Tidak tersedia' : d.toLocaleDateString('id-ID', { day: '2-digit', month: 'short', year: 'numeric' });
       },
       fmtDateTime: function (iso) {
         if (!iso) return '-';
@@ -130,7 +130,7 @@
     revisi: ['badge-revisi', 'Perlu Revisi']
   };
   function statusHtml(s) {
-    var m = ROW_STATUS[s] || ['badge-muted', s || '-'];
+    var m = ROW_STATUS[s] || ['badge-muted', s || 'Tidak tersedia'];
     return badge(m[0], m[1], 'fa-circle');
   }
 
@@ -151,7 +151,7 @@
     return n.toFixed(dec || 4);
   }
 
-  /* Penyimpanan batch (tanpa log per baris) — pola _save sama seperti auth.js */
+  /* Penyimpanan batch (tanpa log per baris), pola _save sama seperti auth.js */
   async function batchInsert(entity, items) {
     if (!items || !items.length) return 0;
     return PGStore.insertMany(entity, items);
@@ -167,7 +167,7 @@
   }
 
   /* ============================================================
-   * PGAdmin.parseCSV — parser sederhana (koma / titik-koma,
+   * PGAdmin.parseCSV, parser sederhana (koma / titik-koma,
    * dukung tanda kutip ganda, header lowercase)
    * ============================================================ */
   PGAdmin.parseCSV = function (text) {
@@ -211,7 +211,7 @@
   };
 
   /* ============================================================
-   * PGAdmin.crud — mesin CRUD generik
+   * PGAdmin.crud, mesin CRUD generik
    * ============================================================ */
   PGAdmin.crud = function (cfg) {
     var mount = document.getElementById(cfg.mountId);
@@ -358,8 +358,8 @@
         h += '<tr data-id="' + U.esc(row.id) + '">';
         cfg.columns.forEach(function (c) {
           var val = '';
-          try { val = c.render ? c.render(row) : U.esc(row[c.key] == null ? '-' : row[c.key]); }
-          catch (e) { val = '<span class="text-muted">—</span>'; }
+          try { val = c.render ? c.render(row) : U.esc(row[c.key] == null ? 'Tidak tersedia' : row[c.key]); }
+          catch (e) { val = '<span class="text-muted">Tidak tersedia</span>'; }
           h += '<td>' + val + '</td>';
         });
         h += '<td><div class="cell-actions" style="justify-content:flex-end">';
@@ -421,7 +421,7 @@
           '<div class="file-drop" data-imgdrop style="padding:16px 18px">' +
           '<i class="fa-solid fa-cloud-arrow-up" style="font-size:20px;margin-bottom:6px"></i>' +
           '<h4 style="font-size:13.5px;margin-bottom:3px">Unggah foto</h4>' +
-          '<p style="font-size:11.5px">Klik atau seret gambar (JPG/PNG) — otomatis dikompres ke lebar 900px</p>' +
+          '<p style="font-size:11.5px">Klik atau seret gambar (JPG/PNG), otomatis dikompres ke lebar 900px</p>' +
           '<input type="file" accept="image/*"></div></div>';
       } else {
         var type = f.type === 'number' ? 'number' : (f.type === 'date' ? 'date' : (f.type === 'time' ? 'time' : 'text'));
@@ -644,14 +644,14 @@
     var COND_BADGE = { 'Sehat': 'badge-success', 'Terluka': 'badge-warn', 'Terdampar': 'badge-danger', 'Meninggal': 'badge-muted' };
     var c = PG.SPECIES_COLORS[row.species] || '#9DB2BC';
     var pairs = [
-      ['Nomor Laporan', U.esc(row.report_no || '—')],
+      ['Nomor Laporan', U.esc(row.report_no || 'Tidak tersedia')],
       ['Tanggal / Waktu', U.fmtDate(row.date) + (row.time ? ' • ' + U.esc(row.time) : '')],
-      ['Spesies', '<span class="legend-dot" style="background:' + c + '"></span>' + U.esc(row.species || '-')],
-      ['Lokasi', U.esc(row.location_name || '-')],
+      ['Spesies', '<span class="legend-dot" style="background:' + c + '"></span>' + U.esc(row.species || 'Tidak tersedia')],
+      ['Lokasi', U.esc(row.location_name || 'Tidak tersedia')],
       ['Koordinat', fmtCoord(row.lat, 5) + ', ' + fmtCoord(row.lng, 5)],
-      ['Panjang Karapas', row.carapace_length_cm != null ? U.fmtNum(row.carapace_length_cm, 1) + ' cm' : '—'],
-      ['Kondisi', badge(COND_BADGE[row.condition] || 'badge-muted', row.condition || '-', 'fa-circle')],
-      ['Sumber Data', U.esc(row.source || '-')],
+      ['Panjang Karapas', row.carapace_length_cm != null ? U.fmtNum(row.carapace_length_cm, 1) + ' cm' : 'Tidak tersedia'],
+      ['Kondisi', badge(COND_BADGE[row.condition] || 'badge-muted', row.condition || 'Tidak tersedia', 'fa-circle')],
+      ['Sumber Data', U.esc(row.source || 'Tidak tersedia')],
       ['Status', statusHtml(row.status)],
       ['Tercatat', U.fmtDateTime(row.created_at)]
     ];
@@ -686,7 +686,7 @@
         { key: 'location_name', label: 'Nama Lokasi', type: 'text', required: true, placeholder: 'mis. Teluk Wainilu' },
         { key: 'lat', label: 'Lintang (latitude)', type: 'number', step: 'any', required: true, placeholder: '-8.72345' },
         { key: 'lng', label: 'Bujur (longitude)', type: 'number', step: 'any', required: true, placeholder: '119.71234' },
-        { key: 'carapace_length_cm', label: 'Panjang Karapas', type: 'number', step: '0.1', hint: 'cm — opsional' },
+        { key: 'carapace_length_cm', label: 'Panjang Karapas', type: 'number', step: '0.1', hint: 'cm, opsional' },
         { key: 'condition', label: 'Kondisi Penyu', type: 'select', options: PG.CONDITIONS, required: true },
         { key: 'source', label: 'Sumber Data', type: 'select', options: PG.SOURCE_TYPES },
         { key: 'data_origin', label: 'Asal Data', type: 'select', options: ['demo', 'community_report', 'iNaturalist', 'research'], required: true },
@@ -694,16 +694,16 @@
         { key: 'notes', label: 'Catatan', type: 'textarea', span2: true, rows: 3, placeholder: 'Catatan lapangan tambahan…' }
       ],
       columns: [
-        { key: 'report_no', label: 'Nomor', render: function (r) { return '<strong style="color:var(--pg-navy)">' + U.esc(r.report_no || '—') + '</strong>'; } },
+        { key: 'report_no', label: 'Nomor', render: function (r) { return '<strong style="color:var(--pg-navy)">' + U.esc(r.report_no || 'Tidak tersedia') + '</strong>'; } },
         { key: 'date', label: 'Tanggal', render: function (r) { return U.fmtDateShort(r.date) + (r.time ? '<div class="text-xs text-muted">' + U.esc(r.time) + '</div>' : ''); } },
         { key: 'species', label: 'Spesies', render: function (r) {
             var c = PG.SPECIES_COLORS[r.species] || '#9DB2BC';
-            return '<span class="legend-dot" style="background:' + c + '"></span>' + U.esc(r.species || '-');
+            return '<span class="legend-dot" style="background:' + c + '"></span>' + U.esc(r.species || 'Tidak tersedia');
           } },
-        { key: 'location_name', label: 'Lokasi', render: function (r) { return U.esc(r.location_name || '—'); } },
+        { key: 'location_name', label: 'Lokasi', render: function (r) { return U.esc(r.location_name || 'Tidak tersedia'); } },
         { key: 'lat', label: 'Koordinat', render: function (r) { return fmtCoord(r.lat) + ', ' + fmtCoord(r.lng); } },
-        { key: 'carapace_length_cm', label: 'Panjang', render: function (r) { return r.carapace_length_cm != null ? U.fmtNum(r.carapace_length_cm, 1) + ' cm' : '—'; } },
-        { key: 'condition', label: 'Kondisi', render: function (r) { return badge(COND_BADGE[r.condition] || 'badge-muted', r.condition || '-', 'fa-circle'); } }
+        { key: 'carapace_length_cm', label: 'Panjang', render: function (r) { return r.carapace_length_cm != null ? U.fmtNum(r.carapace_length_cm, 1) + ' cm' : 'Tidak tersedia'; } },
+        { key: 'condition', label: 'Kondisi', render: function (r) { return badge(COND_BADGE[r.condition] || 'badge-muted', r.condition || 'Tidak tersedia', 'fa-circle'); } }
       ],
       searchKeys: ['species', 'location_name', 'report_no'],
       filters: [
@@ -768,7 +768,7 @@
           var all = await PGStore.all('sst_data');
           var dup = all.some(function (r) { return Number(r.year) === row.year && Number(r.month) === row.month; });
           if (dup) {
-            PG.toast('Data tahun ' + row.year + ' bulan ' + row.month + ' sudah ada — gunakan Edit.', 'warn');
+            PG.toast('Data tahun ' + row.year + ' bulan ' + row.month + ' sudah ada, gunakan Edit.', 'warn');
             return false;
           }
         }
@@ -788,7 +788,7 @@
       var cur = parseInt(yearSel.value, 10);
       yearSel.innerHTML = years.length
         ? years.map(function (y) { return '<option value="' + y + '">' + y + '</option>'; }).join('')
-        : '<option value="">—</option>';
+        : '<option value="">Tidak tersedia</option>';
       if (cur && years.indexOf(cur) > -1) yearSel.value = String(cur);
       else if (years.length) yearSel.value = String(years[0]);
     }
@@ -832,7 +832,7 @@
       var sub = U.el('#sst-chart-sub');
       if (sub) {
         sub.textContent = rows.length
-          ? 'Rata-rata bulanan tahun ' + y + ' — ' + rows.length + ' bulan terdata.'
+          ? 'Rata-rata bulanan tahun ' + y + ', ' + rows.length + ' bulan terdata.'
           : 'Belum ada data SST untuk tahun ' + y + '.';
       }
     }
@@ -969,7 +969,7 @@
   }
 
   /* ============================================================
-   * HALAMAN: Konten Edukasi (education) — 2 tab
+   * HALAMAN: Konten Edukasi (education), 2 tab
    * ============================================================ */
   var ARTICLE_CATEGORIES = ['Pengenalan Spesies', 'Habitat', 'Konservasi', 'Ancaman', 'Ekosistem', 'Panduan', 'Interaksi', 'Teknologi'];
   var IUCN_META = {
@@ -994,7 +994,7 @@
 
   function articleDetail(row) {
     var h = '<div class="flex gap-8" style="flex-wrap:wrap;margin-bottom:14px">' +
-      '<span class="badge badge-info"><i class="fa-solid fa-folder"></i> ' + U.esc(row.category || '-') + '</span>' +
+      '<span class="badge badge-info"><i class="fa-solid fa-folder"></i> ' + U.esc(row.category || 'Tidak tersedia') + '</span>' +
       (row.published
         ? '<span class="badge badge-success"><i class="fa-solid fa-circle-check"></i> Terbit</span>'
         : '<span class="badge badge-muted"><i class="fa-solid fa-pen"></i> Draf</span>') +
@@ -1032,9 +1032,9 @@
         { key: 'image', label: 'Gambar', render: function (r) { return thumbImg(r.image, 44); } },
         { key: 'title', label: 'Judul', render: function (r) {
             return '<span class="truncate" style="display:inline-block;max-width:280px;vertical-align:middle;font-weight:600;color:var(--pg-navy)" title="' +
-              U.esc(r.title) + '">' + U.esc(r.title || '—') + '</span>';
+              U.esc(r.title) + '">' + U.esc(r.title || 'Tidak tersedia') + '</span>';
           } },
-        { key: 'category', label: 'Kategori', render: function (r) { return badge('badge-info', r.category || '-', 'fa-folder'); } },
+        { key: 'category', label: 'Kategori', render: function (r) { return badge('badge-info', r.category || 'Tidak tersedia', 'fa-folder'); } },
         { key: 'published', label: 'Status', render: function (r) {
             return r.published
               ? badge('badge-success', 'Terbit', 'fa-circle-check')
@@ -1074,18 +1074,18 @@
         { key: 'confirmed_local', label: 'Status Lokal', type: 'switch', switchLabel: 'Terkonfirmasi di perairan Rinca/Komodo' },
         { key: 'ccl_range', label: 'Rentang Panjang (CCL)', type: 'text', placeholder: 'mis. 80–120 cm (dewasa)' },
         { key: 'weight_range', label: 'Rentang Berat', type: 'text', placeholder: 'mis. 68–190 kg' },
-        { key: 'presence_note', label: 'Catatan Keberadaan Lokal', type: 'textarea', span2: true, rows: 2, hint: 'status keberadaan lokal — kandidat katalog bila belum terkonfirmasi' },
+        { key: 'presence_note', label: 'Catatan Keberadaan Lokal', type: 'textarea', span2: true, rows: 2, hint: 'status keberadaan lokal, kandidat katalog bila belum terkonfirmasi' },
         { key: 'habitat', label: 'Habitat', type: 'textarea', span2: true, rows: 2 },
-        { key: 'characteristics', label: 'Karakteristik', type: 'textarea', span2: true, rows: 5, hint: 'pisahkan dengan baris baru — satu karakteristik per baris' },
+        { key: 'characteristics', label: 'Karakteristik', type: 'textarea', span2: true, rows: 5, hint: 'pisahkan dengan baris baru, satu karakteristik per baris' },
         { key: 'description', label: 'Deskripsi', type: 'textarea', span2: true, rows: 4 }
       ],
       columns: [
         { key: 'image', label: 'Gambar', render: function (r) { return thumbImg(r.image, 44); } },
-        { key: 'name', label: 'Nama', render: function (r) { return '<strong style="color:var(--pg-navy)">' + U.esc(r.name || '—') + '</strong>'; } },
-        { key: 'scientific', label: 'Ilmiah', render: function (r) { return '<em>' + U.esc(r.scientific || '—') + '</em>'; } },
+        { key: 'name', label: 'Nama', render: function (r) { return '<strong style="color:var(--pg-navy)">' + U.esc(r.name || 'Tidak tersedia') + '</strong>'; } },
+        { key: 'scientific', label: 'Ilmiah', render: function (r) { return '<em>' + U.esc(r.scientific || 'Tidak tersedia') + '</em>'; } },
         { key: 'iucn', label: 'IUCN', render: function (r) {
-            var m = IUCN_META[r.iucn] || ['badge-muted', r.iucn || '-'];
-            return '<span class="badge ' + m[0] + '" title="' + U.esc(m[1]) + '">' + U.esc(r.iucn || '-') + '</span>';
+            var m = IUCN_META[r.iucn] || ['badge-muted', r.iucn || 'Tidak tersedia'];
+            return '<span class="badge ' + m[0] + '" title="' + U.esc(m[1]) + '">' + U.esc(r.iucn || 'Tidak tersedia') + '</span>';
           } },
         { key: 'confirmed_local', label: 'Lokal', render: function (r) {
             return r.confirmed_local

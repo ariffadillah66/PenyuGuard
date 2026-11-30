@@ -3,10 +3,10 @@
     "id": "sp_green",
     "name": "Penyu Hijau",
     "scientific": "Chelonia mydas",
-    "iucn": "EN",
+    "iucn": "LC",
     "image": "assets/images/hero-turtle.jpg",
     "confirmed_local": true,
-    "presence_note": "Tercatat di perairan Taman Nasional Komodo, termasuk area padang lamun dan terumbu dangkal.",
+    "presence_note": "Terdokumentasi dalam data pengamatan yang tersedia di perairan Taman Nasional Komodo; catatan ini tidak menunjukkan jumlah atau status populasi lokal.",
     "ccl_range": "80–120 cm (dewasa)",
     "weight_range": "68–190 kg",
     "characteristics": [
@@ -16,7 +16,7 @@
       "Ekor pendek pada betina, lebih panjang pada jantan dewasa"
     ],
     "habitat": "Perairan dangkal padang lamun dan terumbu karang; pantai berpasir untuk peneluran.",
-    "description": "Penyu hijau adalah penyu herbivora terbesar di perairan Indonesia. Aktivitas merumputnya berperan menjaga kesehatan padang lamun. Di sekitar Taman Nasional Komodo, penyu ini sering teramati pada padang lamun dangkal dan lereng terumbu."
+    "description": "Penyu hijau dewasa memakan lamun dan alga. Catatan pada data yang tersedia menunjukkan kehadirannya di perairan Taman Nasional Komodo. Penilaian global IUCN 2025 menempatkannya pada kategori berisiko rendah; status subpopulasi dapat berbeda dan perlu dinilai tersendiri."
   },
   {
     "id": "sp_hawksbill",
@@ -25,7 +25,7 @@
     "iucn": "CR",
     "image": "assets/images/turtle-hawksbill.jpg",
     "confirmed_local": true,
-    "presence_note": "Tercatat di perairan Taman Nasional Komodo, terutama di sekitar terumbu karang.",
+    "presence_note": "Terdokumentasi dalam data pengamatan yang tersedia di perairan Taman Nasional Komodo; catatan ini tidak menunjukkan jumlah atau status populasi lokal.",
     "ccl_range": "70–95 cm (dewasa)",
     "weight_range": "40–70 kg",
     "characteristics": [
@@ -35,6 +35,6 @@
       "Dewasa memakan spons (porifera) di terumbu"
     ],
     "habitat": "Terumbu karang tropis dengan banyak celah dan spons; pantai berpohon untuk peneluran.",
-    "description": "Penyu sisik dikenal dari perisai karapasnya yang tumpang-tindih dan paruh runcing untuk menjangkau spons di celah terumbu. Status konservasinya Kritis (Critically Endangered) sehingga setiap perjumpaan penting untuk didokumentasikan."
+    "description": "Penyu sisik memiliki perisai karapas yang saling tumpang-tindih dan paruh runcing. Makanannya mencakup spons yang hidup di terumbu. Status IUCN globalnya Kritis (Critically Endangered); status ini tidak menggantikan penilaian populasi lokal."
   }
 ]

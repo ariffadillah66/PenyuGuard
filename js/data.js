@@ -1,5 +1,5 @@
 /* ============================================================
- * PenyuGuard — data.js
+ * PenyuGuard, data.js
  * Lapisan data: PGData (muat JSON) + PGStore (CRUD overlay localStorage)
  * ------------------------------------------------------------
  * Mode demonstrasi: seluruh data disimpan lokal & berlabel "data
@@ -31,7 +31,7 @@
         .catch(function () {
           var fb = (window.PG_FALLBACK && window.PG_FALLBACK[name]);
           if (fb !== undefined && !self._warned) {
-            console.info('[PenyuGuard] data/' + name + '.json tidak dapat dimuat — memakai fallback tertanam (mode file://).');
+            console.info('[PenyuGuard] data/' + name + '.json tidak dapat dimuat, memakai fallback tertanam (mode file://).');
           }
           if (fb === undefined && !self._warned) {
             console.warn('[PenyuGuard] Data "' + name + '" tidak tersedia (JSON maupun fallback).');
@@ -135,6 +135,62 @@
                   }
                 });
                 localStorage.setItem(self._key(ent), JSON.stringify(current));
+              } catch (err) { /* keep the existing local data intact */ }
+            }
+            // Refresh only bundled education records that still carry the original seed marker.
+            if (ent === 'education_articles' || ent === 'turtle_species') {
+              try {
+                var contentRows = JSON.parse(already) || [];
+                var bundledById = {};
+                arr.forEach(function (row) { if (row && row.id) bundledById[String(row.id)] = row; });
+                var refreshed = false;
+                contentRows.forEach(function (row) {
+                  var bundled = row && bundledById[String(row.id)];
+                  if (!bundled) return;
+                  if (ent === 'education_articles' && row.updated_at === '2026-10-01T08:00:00+08:00') {
+                    row.excerpt = bundled.excerpt;
+                    row.content = bundled.content;
+                    row.updated_at = bundled.updated_at;
+                    refreshed = true;
+                  }
+                  if (ent === 'turtle_species' && (
+                    (row.scientific === 'Chelonia mydas' && row.description === 'Penyu hijau adalah penyu herbivora terbesar di perairan Indonesia. Aktivitas merumputnya berperan menjaga kesehatan padang lamun. Di sekitar Taman Nasional Komodo, penyu ini sering teramati pada padang lamun dangkal dan lereng terumbu.') ||
+                    (row.scientific === 'Eretmochelys imbricata' && row.description === 'Penyu sisik dikenal dari perisai karapasnya yang tumpang-tindih dan paruh runcing untuk menjangkau spons di celah terumbu. Status konservasinya Kritis (Critically Endangered) sehingga setiap perjumpaan penting untuk didokumentasikan.')
+                  )) {
+                    row.iucn = bundled.iucn;
+                    row.presence_note = bundled.presence_note;
+                    row.description = bundled.description;
+                    refreshed = true;
+                  }
+                });
+                if (refreshed) localStorage.setItem(self._key(ent), JSON.stringify(contentRows));
+              } catch (err) { /* keep the existing local data intact */ }
+            }
+            // Refresh wording on bundled examples without replacing user-edited records.
+            if (ent === 'public_reports' || ent === 'aquaculture_sites' || ent === 'turtle_sightings' || ent === 'activity_logs') {
+              try {
+                var sampleRows = JSON.parse(already) || [];
+                var changed = false;
+                sampleRows.forEach(function (row) {
+                  if (!row) return;
+                  if (ent === 'public_reports' && /^Laporan demonstrasi:/i.test(row.description || '')) {
+                    row.description = row.description.replace(/^Laporan demonstrasi:/i, 'Catatan contoh:');
+                    changed = true;
+                  }
+                  if (ent === 'aquaculture_sites' && /data simulasi demonstrasi/i.test(row.notes || '')) {
+                    row.notes = row.notes.replace(/data simulasi demonstrasi/ig, 'catatan contoh');
+                    changed = true;
+                  }
+                  if (ent === 'turtle_sightings' && /data simulasi/i.test(row.notes || '')) {
+                    row.notes = row.notes.replace(/data simulasi/ig, 'catatan contoh');
+                    changed = true;
+                  }
+                  if (ent === 'activity_logs' && /Login berhasil \(mode demo\)/i.test(row.detail || '')) {
+                    row.detail = row.detail.replace(/Login berhasil \(mode demo\)/ig, 'Login berhasil melalui penyimpanan lokal');
+                    changed = true;
+                  }
+                });
+                if (changed) localStorage.setItem(self._key(ent), JSON.stringify(sampleRows));
               } catch (err) { /* keep the existing local data intact */ }
             }
             continue;
@@ -367,6 +423,6 @@
       } catch (e) { }
     }
   };
-  PGStore.SEED_VERSION = window.PG_SEED_VERSION || '1';
+  PGStore.SEED_VERSION = window.PG_SEED_VERSION || '3';
   window.PGStore = PGStore;
 })();

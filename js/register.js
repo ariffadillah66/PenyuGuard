@@ -1,5 +1,5 @@
 /* ============================================================
- * PenyuGuard — register.js
+ * PenyuGuard, register.js
  * Pendaftaran akun publik (role otomatis User).
  * ============================================================ */
 (function () {
@@ -33,7 +33,7 @@
         var show = input.type === 'password';
         input.type = show ? 'text' : 'password';
         btn.innerHTML = '<i class="fa-solid ' + (show ? 'fa-eye-slash' : 'fa-eye') + '"></i>';
-        btn.setAttribute('aria-label', show ? 'Sembunyikan password' : 'Tampilkan password');
+        btn.setAttribute('aria-label', show ? 'Sembunyikan kata sandi' : 'Tampilkan kata sandi');
       });
     });
   }
@@ -52,7 +52,7 @@
     var label = meter.querySelector('.pw-label');
     meter.classList.remove('weak', 'medium', 'strong');
     if (!pw) {
-      if (label) label.textContent = 'Kekuatan password';
+      if (label) label.textContent = 'Kekuatan kata sandi';
       return;
     }
     var s = pwScore(pw);
@@ -81,18 +81,18 @@
 
   function openPrivacyModal() {
     PG.ui.openModal({
-      title: 'Kebijakan Privasi — Ringkasan',
+      title: 'Kebijakan Privasi, Ringkasan',
       body:
         '<p style="font-size:13.8px;line-height:1.75;color:var(--pg-text)">' +
-        'Ringkasan kebijakan privasi PenyuGuard (mode demonstrasi):</p>' +
+        'Ringkasan penggunaan data pada PenyuGuard:</p>' +
         '<ul style="padding-left:18px;font-size:13.8px;line-height:1.9;color:var(--pg-text)">' +
         '<li><strong>Data yang dikumpulkan:</strong> nama lengkap, email, nomor telepon (opsional), foto profil, serta isi dan foto laporan yang Anda kirim.</li>' +
         '<li><strong>Data digunakan</strong> untuk verifikasi laporan dan dokumentasi upaya konservasi penyu di Pulau Rinca.</li>' +
         '<li><strong>Foto laporan</strong> tersimpan sebagai dokumentasi lapangan oleh tim verifikasi.</li>' +
-        '<li><strong>Identitas pelapor tidak dibagikan ke publik</strong> — peta dan dashboard publik hanya menampilkan data kejadian.</li>' +
+        '<li><strong>Identitas pelapor tidak dibagikan ke publik</strong>, peta dan dashboard publik hanya menampilkan data kejadian.</li>' +
         '<li>Untuk <strong>penghapusan akun</strong>, hubungi administrator melalui kanal kontak PenyuGuard.</li>' +
         '</ul>' +
-        '<div class="note-strip warn mt-16"><i class="fa-solid fa-flask"></i><span>Halaman ini berjalan dalam Mode Demonstrasi — data tersimpan lokal di peramban Anda dan tidak dikirim ke server mana pun.</span></div>',
+        '<div class="note-strip warn mt-16"><i class="fa-solid fa-circle-info"></i><span>Pada situs ini, data akun dan laporan tersimpan di peramban ini dan tidak dikirim ke server.</span></div>',
       footer: '<button class="btn btn-primary" data-policy-ok>Mengerti</button>',
       onOpen: function (ov, close) {
         ov.querySelector('[data-policy-ok]').addEventListener('click', close);
@@ -144,15 +144,15 @@
         ok = false;
       }
       if (pass.value.length < 8 || !/[a-zA-Z]/.test(pass.value) || !/\d/.test(pass.value)) {
-        PG.showFieldError(pass, 'Password minimal 8 karakter dan harus mengandung huruf & angka.');
+        PG.showFieldError(pass, 'Kata sandi harus terdiri atas sedikitnya 8 karakter dan memuat huruf serta angka.');
         ok = false;
       }
       if (confirm.value !== pass.value || !confirm.value) {
-        PG.showFieldError(confirm, 'Konfirmasi password tidak cocok.');
+        PG.showFieldError(confirm, 'Kata sandi dan konfirmasinya belum sama.');
         ok = false;
       }
       if (!agree.checked) {
-        PG.showFieldError(agree, 'Anda harus menyetujui kebijakan privasi untuk mendaftar.');
+        PG.showFieldError(agree, 'Setujui kebijakan privasi sebelum membuat akun.');
         ok = false;
       }
       if (!ok) return;
@@ -166,15 +166,15 @@
           confirm: confirm.value
         });
         if (res && res.needsConfirmation) {
-          PG.toast('Registrasi berhasil! Periksa email Anda untuk konfirmasi sebelum login.', 'success');
+          PG.toast('Akun berhasil dibuat. Periksa email untuk konfirmasi sebelum masuk.', 'success');
           setTimeout(function () { window.location.href = 'login.html'; }, 1200);
           return;
         }
-        PG.toast('Registrasi berhasil! Anda sudah login.', 'success');
+        PG.toast('Akun berhasil dibuat dan Anda sudah masuk.', 'success');
         setTimeout(function () { window.location.href = redirectTarget(); }, 800);
       } catch (err) {
         setLoading(submit, false);
-        showError(errBox, (err && err.message) ? err.message : 'Terjadi kesalahan saat registrasi.');
+        showError(errBox, (err && err.message) ? err.message : 'Pendaftaran belum berhasil. Periksa data dan coba lagi.');
       }
     });
   });

@@ -1,5 +1,5 @@
 /* ============================================================
- * PenyuGuard — components.js
+ * PenyuGuard, components.js
  * Komponen UI bersama: modal, confirm, stat card, pagination,
  * helper Chart.js, konstanta domain, dan utilitas formulir.
  * ============================================================ */
@@ -89,7 +89,7 @@
     o = o || {};
     return '<div class="stat-card' + (o.tone ? ' tone-' + o.tone : '') + '">' +
       '<div class="stat-icon' + (o.tone ? ' tone-' + o.tone : '') + '"><i class="fa-solid ' + (o.icon || 'fa-circle-info') + '"></i></div>' +
-      '<div class="stat-info"><span class="stat-value">' + (o.value == null ? '-' : o.value) + '</span>' +
+      '<div class="stat-info"><span class="stat-value">' + (o.value == null ? 'Tidak tersedia' : o.value) + '</span>' +
       '<span class="stat-label">' + (o.label || '') + '</span>' +
       (o.sub ? '<span class="stat-sub">' + o.sub + '</span>' : '') +
       '</div></div>';
@@ -142,7 +142,7 @@
     o.rows.forEach(function (row, idx) {
       html += '<tr>';
       o.columns.forEach(function (c) {
-        html += '<td>' + (c.render ? c.render(row, idx) : esc(row[c.key] == null ? '-' : row[c.key])) + '</td>';
+        html += '<td>' + (c.render ? c.render(row, idx) : esc(row[c.key] == null ? 'Tidak tersedia' : row[c.key])) + '</td>';
       });
       html += '</tr>';
     });

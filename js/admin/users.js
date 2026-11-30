@@ -1,5 +1,5 @@
 /* ============================================================
- * PenyuGuard — js/admin/users.js
+ * PenyuGuard, js/admin/users.js
  * Halaman Manajemen Pengguna (ADMIN only, data-require="admin"):
  * stat ringkasan, tabel profiles, ubah role, aktif/nonaktif,
  * riwayat aktivitas, reset password demo, tambah operator.
@@ -27,7 +27,7 @@
       fmtDateShort: function (iso) {
         if (!iso) return '-';
         var d = new Date(iso);
-        return isNaN(d) ? '-' : d.toLocaleDateString('id-ID', { day: '2-digit', month: 'short', year: 'numeric' });
+        return isNaN(d) ? 'Tidak tersedia' : d.toLocaleDateString('id-ID', { day: '2-digit', month: 'short', year: 'numeric' });
       },
       fmtDateTime: function (iso) {
         if (!iso) return '-';
@@ -74,7 +74,7 @@
   var U = window.PG.util;
 
   /* ------------------------------------------------------------
-   * mirror demoHash dari auth.js — HANYA untuk mode demonstrasi
+   * mirror demoHash dari auth.js, HANYA untuk mode demonstrasi
    * (bukan kriptografi produksi). Disalin persis agar password
    * akun baru ter-set kompatibel dengan PGAuth.login().
    * ------------------------------------------------------------ */
@@ -180,10 +180,10 @@
           '<td><span class="text-xs text-muted" style="font-family:monospace">' + shortId(r.id) + '</span></td>' +
           '<td><div style="display:flex;align-items:center;gap:10px">' +
           '<span class="avatar" style="width:34px;height:34px;font-size:12px">' + U.esc(U.initials(r.full_name)) + '</span>' +
-          '<span><strong style="color:var(--pg-navy)">' + U.esc(r.full_name || '—') + '</strong>' +
+          '<span><strong style="color:var(--pg-navy)">' + U.esc(r.full_name || 'Tidak tersedia') + '</strong>' +
           (isSelf(r) ? ' <span class="badge badge-info" style="margin-left:4px">Anda</span>' : '') +
           '</span></div></td>' +
-          '<td>' + U.esc(r.email || '—') + '</td>' +
+          '<td>' + U.esc(r.email || 'Tidak tersedia') + '</td>' +
           '<td>' + roleChip(r.role) + '</td>' +
           '<td>' + statusBadge(r.status) + '</td>' +
           '<td>' + U.fmtDateShort(r.created_at) + '</td>' +
@@ -193,7 +193,7 @@
           (r.status === 'disabled' ? 'Aktifkan akun' : 'Nonaktifkan akun') + '">' +
           '<i class="fa-solid fa-toggle-' + (r.status === 'disabled' ? 'off' : 'on') + '"></i></button>' +
           '<button type="button" class="btn btn-ghost" data-act="log" title="Riwayat aktivitas"><i class="fa-solid fa-clock-rotate-left"></i></button>' +
-          '<button type="button" class="btn btn-ghost" data-act="reset" title="Atur ulang kata sandi (demonstrasi)"><i class="fa-solid fa-key"></i></button>' +
+          '<button type="button" class="btn btn-ghost" data-act="reset" title="Atur ulang kata sandi akun lokal"><i class="fa-solid fa-key"></i></button>' +
           '</div></td></tr>';
       });
       h += '</tbody></table></div><div class="pagination"></div>';
@@ -275,7 +275,7 @@
         danger: disabling,
         okLabel: disabling ? 'Ya, Nonaktifkan' : 'Ya, Aktifkan',
         message: (disabling
-          ? 'Akun <strong>' + U.esc(row.full_name) + '</strong> (' + U.esc(row.email) + ') akan <strong>dinonaktifkan</strong> dan tidak dapat login.'
+          ? 'Akun <strong>' + U.esc(row.full_name) + '</strong> (' + U.esc(row.email) + ') akan <strong>dinonaktifkan</strong> dan tidak dapat masuk.'
           : 'Akun <strong>' + U.esc(row.full_name) + '</strong> (' + U.esc(row.email) + ') akan <strong>diaktifkan</strong> kembali.')
       });
       if (!ok) return;
@@ -299,8 +299,8 @@
           '<ul class="timeline">' +
           logs.map(function (l) {
             return '<li><div class="tl-time">' + U.fmtDateTime(l.timestamp) + '</div>' +
-              '<div class="tl-title">' + U.esc(l.action || '-') + '</div>' +
-              '<div class="tl-desc">' + U.esc(l.target || '') + (l.detail ? ' — ' + U.esc(l.detail) : '') + '</div></li>';
+              '<div class="tl-title">' + U.esc(l.action || 'Tidak tersedia') + '</div>' +
+              '<div class="tl-desc">' + U.esc(l.target || '') + (l.detail ? ', ' + U.esc(l.detail) : '') + '</div></li>';
           }).join('') +
           '</ul>';
       }
@@ -318,29 +318,29 @@
     /* ---------------- Reset password (demo) ---------------- */
     async function resetPassword(row) {
       var ok = await PG.ui.confirm({
-        title: 'Atur Ulang Kata Sandi (Mode Demonstrasi)',
+        title: 'Atur ulang kata sandi akun lokal',
         okLabel: 'Ya, Reset',
-        message: 'Setel ulang password <strong>' + U.esc(row.email) + '</strong> ke password awal demo <code>demo1234</code>? ' +
-          'Akun dapat langsung login dengan password tersebut.'
+        message: 'Atur ulang kata sandi <strong>' + U.esc(row.email) + '</strong> ke kata sandi awal <code>demo1234</code>? ' +
+          'Akun dapat langsung masuk dengan kata sandi tersebut.'
       });
       if (!ok) return;
       setDemoPassword(row.id, DEMO_PASSWORD);
       await PGStore.log('Ubah data', 'profiles', 'Reset password demo untuk ' + row.email);
-      PG.toast('Kata sandi dikembalikan ke demo1234 (Mode Demonstrasi).', 'success');
+      PG.toast('Kata sandi akun lokal dikembalikan ke demo1234.', 'success');
     }
 
     /* ---------------- Tambah Operator ---------------- */
     function openAddOperator() {
       if (window.PGConfig && PGConfig.isConfigured) {
-        PG.toast('Pembuatan akun lokal hanya tersedia pada mode demonstrasi.', 'error');
+        PG.toast('Akun operator tidak dapat dibuat dari halaman ini saat penyimpanan bersama digunakan.', 'error');
         return;
       }
       PG.ui.openModal({
         title: 'Tambah Operator',
         body:
           '<div class="alert alert-info" style="margin-bottom:16px"><i class="fa-solid fa-key"></i><div>' +
-          'Akun operator dibuat dengan <strong>password awal: <code>demo1234</code></strong> ' +
-          '(mode demonstrasi — minta operator mengubahnya pada halaman Pengaturan setelah login).</div></div>' +
+          'Akun operator dibuat dengan <strong>kata sandi awal: <code>demo1234</code></strong> ' +
+          '(minta operator menggantinya setelah masuk).</div></div>' +
           '<div class="field"><label>Nama Lengkap <span class="req">*</span></label>' +
           '<input id="op-name" type="text" class="input" placeholder="mis. Petugas Lapangan Rinca"></div>' +
           '<div class="field"><label>Email <span class="req">*</span></label>' +
@@ -353,7 +353,7 @@
           ov.querySelector('[data-ok]').addEventListener('click', async function () {
             if (PGConfig.isConfigured) {
               var remoteErr = ov.querySelector('#op-err');
-              remoteErr.textContent = 'Pembuatan akun operator melalui browser dinonaktifkan demi keamanan. Buat akun melalui Supabase Authentication, lalu ubah role menjadi operator melalui SQL Editor. Jangan gunakan service_role key di frontend.';
+              remoteErr.textContent = 'Pembuatan akun operator dari peramban dinonaktifkan. Buat akun melalui Supabase Authentication, lalu atur perannya menjadi operator di SQL Editor. Jangan menaruh kunci service_role di sisi publik.';
               remoteErr.classList.add('show');
               return;
             }
@@ -388,9 +388,9 @@
               avatar: ''
             });
             setDemoPassword(id, DEMO_PASSWORD);
-            await PGStore.log('Registrasi operator', email, 'Role: operator — password awal demo (demo1234)');
+            await PGStore.log('Registrasi operator', email, 'Peran: operator, kata sandi awal (demo1234)');
             close();
-            PG.toast('Operator "' + U.esc(name) + '" dibuat. Password awal: demo1234', 'success');
+            PG.toast('Operator "' + U.esc(name) + '" dibuat. Kata sandi awal: demo1234', 'success');
             render();
             refreshStats();
           });

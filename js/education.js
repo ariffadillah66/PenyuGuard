@@ -1,5 +1,5 @@
 /* ============================================================
- * PenyuGuard — education.js
+ * PenyuGuard, education.js
  * Halaman Edukasi & Konservasi: katalog spesies, status
  * konservasi, ancaman, panduan lapangan, CTA pelaporan, dan
  * artikel edukasi (dikelola administrator, data simulasi).
@@ -11,11 +11,11 @@ document.addEventListener('DOMContentLoaded', async () => {
   var ROOT = U.getRoot();
 
   var IUCN = {
-    CR: ['Critically Endangered — Kritis', 'badge-danger'],
-    EN: ['Endangered — Terancam Punah', 'badge-warn'],
-    VU: ['Vulnerable — Rentan', 'badge-info'],
-    NT: ['Near Threatened — Hampir Terancam', 'badge-muted'],
-    LC: ['Least Concern — Risiko Rendah', 'badge-success']
+    CR: ['Kritis (Critically Endangered)', 'badge-danger'],
+    EN: ['Terancam (Endangered)', 'badge-warn'],
+    VU: ['Rentan (Vulnerable)', 'badge-info'],
+    NT: ['Hampir Terancam (Near Threatened)', 'badge-muted'],
+    LC: ['Risiko Rendah (Least Concern)', 'badge-success']
   };
 
   /* ================= Katalog spesies ================= */
@@ -43,6 +43,8 @@ document.addEventListener('DOMContentLoaded', async () => {
       if (stored[key] !== undefined && stored[key] !== null && stored[key] !== '' &&
         !(Array.isArray(stored[key]) && stored[key].length === 0)) merged[key] = stored[key];
     });
+    // IUCN is a global assessment, so keep its displayed category aligned with the reference catalog.
+    if (ref.iucn) merged.iucn = ref.iucn;
     return merged;
   });
   var referenceNames = new Set(referenceSpecies.map(function (sp) { return sp.scientific; }));
@@ -62,8 +64,8 @@ document.addEventListener('DOMContentLoaded', async () => {
       grid.innerHTML = species.map(function (sp) {
         var iucn = IUCN[sp.iucn] || IUCN.LC;
         var localBadge = sp.confirmed_local
-          ? '<span class="badge badge-success"><i class="fa-solid fa-circle-check"></i> Terdokumentasi di perairan Komodo</span>'
-          : '<span class="badge badge-warn"><i class="fa-solid fa-circle-question"></i> Kandidat — belum terkonfirmasi lokal</span>';
+          ? '<span class="badge badge-success"><i class="fa-solid fa-circle-check"></i> Ada dalam catatan pengamatan Komodo</span>'
+          : '<span class="badge badge-warn"><i class="fa-solid fa-circle-question"></i> Kandidat, belum terkonfirmasi lokal</span>';
         var chars = (sp.characteristics || []).slice(0, 3).map(function (c) {
           return '<li>' + U.esc(c) + '</li>';
         }).join('');
@@ -82,8 +84,8 @@ document.addEventListener('DOMContentLoaded', async () => {
           '  <ul style="padding-left:18px;list-style-position:outside;font-size:12.9px;color:var(--pg-text);display:flex;flex-direction:column;gap:4px">' + chars + '</ul>' +
           '  <p style="font-size:12.8px;border-top:1px dashed var(--pg-border);padding-top:10px;color:var(--pg-text)">' +
           '    <strong style="color:var(--pg-navy)">Habitat:</strong> ' + U.esc(sp.habitat) + '</p>' +
-          '  <p style="font-size:12.3px;color:var(--pg-muted)"><i class="fa-solid fa-ruler"></i> CCL dewasa: ' +
-          U.esc(sp.ccl_range || '-') + ' • Berat: ' + U.esc(sp.weight_range || '-') + '</p>' +
+          '  <p style="font-size:12.3px;color:var(--pg-muted)"><i class="fa-solid fa-ruler"></i> Panjang lengkung karapas (CCL) dewasa: ' +
+          U.esc(sp.ccl_range || 'Tidak tersedia') + ' • Berat: ' + U.esc(sp.weight_range || 'Tidak tersedia') + '</p>' +
           '</div></article>';
       }).join('');
     }
@@ -96,8 +98,8 @@ document.addEventListener('DOMContentLoaded', async () => {
       var iucn = IUCN[sp.iucn] || IUCN.LC;
       return '<tr>' +
         '<td><strong>' + U.esc(sp.name) + '</strong><br><span class="text-xs" style="font-style:italic;color:var(--pg-ocean)">' + U.esc(sp.scientific) + '</span></td>' +
-        '<td><span class="badge ' + iucn[1] + '">' + U.esc(sp.iucn) + ' — ' + U.esc(iucn[0].split(' — ')[0]) + '</span></td>' +
-        '<td><span class="badge badge-info"><i class="fa-solid fa-file-contract"></i> Appendix I</span></td>' +
+        '<td><span class="badge ' + iucn[1] + '">' + U.esc(sp.iucn) + ', ' + U.esc(iucn[0].split(', ')[0]) + '</span></td>' +
+        '<td><span class="badge badge-info"><i class="fa-solid fa-file-contract"></i> Apendiks I</span></td>' +
         '<td><span class="badge badge-success"><i class="fa-solid fa-shield-halved"></i> Dilindungi (PermenLHK P.106/2018)</span></td>' +
         '</tr>';
     }).join('') || '<tr><td colspan="4" class="text-muted">Data spesies belum tersedia.</td></tr>';
@@ -105,12 +107,12 @@ document.addEventListener('DOMContentLoaded', async () => {
 
   /* ================= Grid ancaman ================= */
   var THREATS = [
-    { icon: 'fa-hand-holding-dollar', title: 'Perdagangan Ilegal', desc: 'Perdagangan telur, daging, dan cangkang penyu masih terjadi meski seluruh spesies penyu laut dilindungi undang-undang.' },
-    { icon: 'fa-link', title: 'Tangkapan Sampingan (Bycatch)', desc: 'Penyu dapat terjerat jaring insang, rawai, dan pancing; interaksi tidak sengaja ini menjadi tekanan utama di perairan pesisir.' },
-    { icon: 'fa-bottle-water', title: 'Sampah Plastik', desc: 'Kantong plastik sulit dibedakan dari ubur-ubur bagi penyu; tali dan pukat hanyut dapat melilit tubuh penyu hingga tidak bisa bergerak.' },
-    { icon: 'fa-building', title: 'Alih Fungsi Pantai & Cahaya', desc: 'Pembangunan pesisir dan pencahayaan artifisial mengganggu peneluran serta mengelabui tukik yang mengandalkan cahaya alami horizon.' },
-    { icon: 'fa-temperature-high', title: 'Perubahan Iklim', desc: 'Suhu pasir menentukan jenis kelamin tukik; kenaikan muka air laut mengerosi pantai peneluran dan menggeser habitat.' },
-    { icon: 'fa-paw', title: 'Predasi & Gangguan Alami', desc: 'Telur dan tukik menjadi mangsa predator alami; gangguan manusia pada sarang memperbesar tingkat kegagalan penetasan.' }
+    { icon: 'fa-hand-holding-dollar', title: 'Perdagangan Ilegal', desc: 'Perdagangan telur, daging, atau bagian tubuh penyu merupakan ancaman yang ditangani melalui aturan perlindungan satwa.' },
+    { icon: 'fa-link', title: 'Tangkapan Sampingan', desc: 'Penyu dapat tertangkap atau terjerat alat tangkap. Catatan kejadian membantu petugas meninjau jenis interaksi dan lokasi.' },
+    { icon: 'fa-bottle-water', title: 'Sampah Plastik', desc: 'Sampah plastik dapat tertelan, sedangkan tali atau alat tangkap yang hilang dapat menjerat penyu.' },
+    { icon: 'fa-building', title: 'Perubahan Pantai & Cahaya', desc: 'Perubahan pantai dan cahaya buatan pada malam hari dapat mengganggu proses peneluran atau pergerakan tukik.' },
+    { icon: 'fa-temperature-high', title: 'Perubahan Iklim', desc: 'Suhu pasir memengaruhi rasio jenis kelamin tukik; perubahan garis pantai dapat memengaruhi area peneluran.' },
+    { icon: 'fa-paw', title: 'Predasi & Gangguan Sarang', desc: 'Telur dan tukik menghadapi predator alami. Gangguan di sekitar sarang juga dapat memengaruhi keberhasilan penetasan.' }
   ];
   var tGrid = document.getElementById('threats-grid');
   if (tGrid) {
@@ -135,7 +137,7 @@ document.addEventListener('DOMContentLoaded', async () => {
   if (aGrid) {
     if (!articles.length) {
       aGrid.innerHTML = PG.ui.emptyState('fa-book-open', 'Artikel belum tersedia',
-        'Materi edukasi akan diterbitkan administrator (data simulasi demonstrasi).');
+        'Belum ada artikel edukasi yang diterbitkan.');
     } else {
       aGrid.innerHTML = articles.map(function (a) {
         return '<article class="card card-hover" style="overflow:hidden;display:flex;flex-direction:column">' +
@@ -158,7 +160,7 @@ document.addEventListener('DOMContentLoaded', async () => {
           var meta = '<div class="text-xs text-muted mb-12"><i class="fa-solid fa-folder"></i> ' +
             U.esc(a.category || 'Edukasi') +
             (a.updated_at ? ' • Diperbarui ' + U.esc(U.fmtDateShort(a.updated_at)) : '') +
-            ' <span class="badge badge-muted" style="margin-left:6px"><i class="fa-solid fa-database"></i> Data simulasi</span></div>';
+            ' <span class="badge badge-muted" style="margin-left:6px"><i class="fa-solid fa-database"></i> Catatan contoh</span></div>';
           PG.ui.openModal({
             title: U.esc(a.title),
             size: 'lg',

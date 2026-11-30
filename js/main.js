@@ -1,5 +1,5 @@
 /* ============================================================
- * PenyuGuard — main.js
+ * PenyuGuard, main.js
  * Shell UI publik: navbar, banner mode demo, footer, toast,
  * utilitas umum, dan animasi reveal.
  * ============================================================ */
@@ -23,12 +23,12 @@
     fmtDate: function (iso) {
       if (!iso) return '-';
       var d = new Date(iso);
-      return isNaN(d) ? '-' : d.toLocaleDateString('id-ID', { day: 'numeric', month: 'long', year: 'numeric' });
+      return isNaN(d) ? 'Tidak tersedia' : d.toLocaleDateString('id-ID', { day: 'numeric', month: 'long', year: 'numeric' });
     },
     fmtDateShort: function (iso) {
       if (!iso) return '-';
       var d = new Date(iso);
-      return isNaN(d) ? '-' : d.toLocaleDateString('id-ID', { day: '2-digit', month: 'short', year: 'numeric' });
+      return isNaN(d) ? 'Tidak tersedia' : d.toLocaleDateString('id-ID', { day: '2-digit', month: 'short', year: 'numeric' });
     },
     fmtDateTime: function (iso) {
       if (!iso) return '-';
@@ -180,7 +180,7 @@
         '<i class="fa-solid fa-chevron-down"></i></button><div class="pg-dropdown" id="pg-dropdown">' +
         '<div class="dropdown-head"><strong>' + esc(u.full_name) + '</strong><small>' + esc(u.email) + '</small></div>' +
         '<a href="' + root + 'pages/profile.html">Profil Saya</a>' +
-        '<a href="' + root + 'pages/my-reports.html">Riwayat Laporan</a>' +
+        '<a href="' + root + 'pages/my-reports.html">Riwayat Laporan Saya</a>' +
         (staff ? '<a href="' + root + 'admin/dashboard.html">Admin</a>' : '') +
         '<div class="dropdown-divider"></div><button data-act="logout">Keluar</button></div></li>';
     } else {
@@ -224,15 +224,35 @@
       ub.addEventListener('click', function (e) { e.stopPropagation(); ub.classList.toggle('open'); dd.classList.toggle('show'); ub.setAttribute('aria-expanded', String(dd.classList.contains('show'))); });
       document.addEventListener('click', function (e) {
         if (!dd.contains(e.target) && e.target !== ub) { ub.classList.remove('open'); dd.classList.remove('show'); ub.setAttribute('aria-expanded', 'false'); }
-        if (!e.target.closest('.pg-nav-group')) host.querySelectorAll('.pg-nav-group.open').forEach(function (g) { g.classList.remove('open'); var b = g.querySelector('.pg-nav-group-toggle'); if (b) b.setAttribute('aria-expanded', 'false'); });
       });
     }
+    // Dropdown grup harus bisa ditutup dengan klik di luar, baik saat login maupun logout.
+    document.addEventListener('click', function (e) {
+      if (!e.target.closest('.pg-nav-group')) {
+        host.querySelectorAll('.pg-nav-group.open').forEach(function (g) {
+          g.classList.remove('open');
+          var b = g.querySelector('.pg-nav-group-toggle');
+          if (b) b.setAttribute('aria-expanded', 'false');
+        });
+      }
+      if (e.target === nav && menu.classList.contains('open')) closeMobileMenu();
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') {
+        host.querySelectorAll('.pg-nav-group.open').forEach(function (g) {
+          g.classList.remove('open');
+          var b = g.querySelector('.pg-nav-group-toggle');
+          if (b) b.setAttribute('aria-expanded', 'false');
+        });
+        closeMobileMenu();
+      }
+    });
     menu.querySelectorAll('a').forEach(function (a) { a.addEventListener('click', closeMobileMenu); });
     var lo = PG.util.el('[data-act="logout"]');
     if (lo) lo.addEventListener('click', async function () { await PGAuth.logout(); window.location.href = root + 'index.html'; });
   }
 
-  /* ---------------- Banner mode demo ---------------- */
+  /* ---------------- Keterangan penyimpanan lokal ---------------- */
   function renderDemoBanner() {
     var host = PG.util.el('#pg-demo-banner');
     if (host) host.remove();
@@ -241,7 +261,7 @@
       var failed = document.createElement('div');
       failed.className = 'pg-demo-banner';
       failed.id = 'pg-demo-banner';
-      failed.innerHTML = '<div class="pg-container"><i class="fa-solid fa-triangle-exclamation"></i><span><strong>Koneksi Supabase bermasalah</strong> — website tidak beralih ke Mode Demonstrasi. Periksa URL, anon key, koneksi internet, dan konfigurasi proyek.</span></div>';
+      failed.innerHTML = '<div class="pg-container"><i class="fa-solid fa-triangle-exclamation"></i><span><strong>Data belum dapat dimuat</strong>, koneksi ke penyimpanan terganggu. Coba lagi beberapa saat atau hubungi pengelola.</span></div>';
       var failedAnchor = PG.util.el('#pg-nav') || document.body.firstChild;
       if (failedAnchor && failedAnchor.parentNode) failedAnchor.parentNode.insertBefore(failed, failedAnchor.nextSibling);
       return;
@@ -251,20 +271,20 @@
     banner.id = 'pg-demo-banner';
     banner.innerHTML =
       '<div class="pg-container"><i class="fa-solid fa-triangle-exclamation"></i>' +
-      '<span><strong>Mode Demonstrasi aktif</strong> — autentikasi dan data tersimpan di browser ini; data demonstrasi dibedakan dari observasi iNaturalist dan produk oseanografi bersumber.</span>' +
+      '<span><strong>Penyimpanan lokal</strong>, akun dan sebagian data contoh hanya tersimpan di peramban ini. Data contoh ditandai terpisah dari observasi iNaturalist dan produk oseanografi.</span>' +
       '<button type="button" id="pg-demo-info">Selengkapnya</button></div>';
     var anchor = PG.util.el('.pg-nav') || document.body.firstChild;
     if (anchor && anchor.parentNode) anchor.parentNode.insertBefore(banner, anchor.nextSibling);
     else document.body.prepend(banner);
     PG.util.el('#pg-demo-info').addEventListener('click', function () {
       PG.ui.openModal({
-        title: 'Tentang Mode Demonstrasi',
+        title: 'Tentang penyimpanan data',
         body:
-          '<p class="mb-12">Website PenyuGuard sedang berjalan dalam <strong>Mode Demonstrasi</strong>:</p>' +
+          '<p class="mb-12">Pada situs ini, sebagian data dan akun disimpan secara lokal:</p>' +
           '<ul class="mt-8" style="padding-left:18px;line-height:1.9;font-size:14px">' +
-          '<li>Data demo diberi label terpisah dari observasi iNaturalist, laporan masyarakat yang diverifikasi, dan produk oseanografi bersumber.</li>' +
-          '<li>Autentikasi memakai penyimpanan lokal browser dan <strong>tidak aman untuk penggunaan produksi</strong>.</li>' +
-          '<li>Untuk mengaktifkan autentikasi, basis data, dan penyimpanan Supabase, isi <code>config/supabase.js</code> lalu jalankan <code>database/schema.sql</code>.</li>' +
+          '<li>Data contoh ditandai terpisah dari observasi iNaturalist, laporan masyarakat yang diverifikasi, dan produk oseanografi.</li>' +
+          '<li>Akun dan perubahan lokal hanya tersedia di peramban yang sedang digunakan; data tersebut tidak dikirim ke server.</li>' +
+          '<li>Data contoh bukan pengganti catatan pengamatan lapangan.</li>' +
           '</ul>',
         footer: '<button class="btn btn-primary" data-close-ok>Mengerti</button>',
         onOpen: function (ov, close) {
@@ -284,8 +304,7 @@
       '  <div class="pg-footer-grid">' +
       '    <div>' +
       '      <a class="pg-brand" href="' + root + 'index.html" aria-label="PenyuGuard beranda"><img src="' + root + 'assets/logo/penyuguard-brand.png" alt=""><img class="pg-wordmark" src="' + root + 'assets/logo/penyuguard-wordmark.png" alt=""></a>' +
-      '      <p>Platform pemantauan dan analitik untuk persebaran penyu, kondisi oseanografi, dan mitigasi interaksi manusia–penyu di Pulau Rinca, Taman Nasional Komodo, Nusa Tenggara Timur.</p>' +
-      '      <p class="mt-12"><span class="badge badge-lg" style="background:rgba(255,255,255,.1);color:rgba(255,255,255,.78)"><i class="fa-solid fa-water"></i> Platform Analitik Konservasi Laut</span></p>' +
+      '      <p>Informasi perjumpaan penyu dan kondisi perairan Pulau Rinca, Taman Nasional Komodo, Nusa Tenggara Timur.</p>' +
       '    </div>' +
       '    <div><h4>Jelajahi</h4><ul>' +
       '      <li><a href="' + root + 'index.html"><i class="fa-solid fa-chevron-right"></i> Beranda</a></li>' +

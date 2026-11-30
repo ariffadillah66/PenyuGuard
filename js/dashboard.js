@@ -1,6 +1,6 @@
 /* ============================================================
- * PenyuGuard — dashboard.js
- * Dashboard analitik publik — membaca data melalui PGStore.
+ * PenyuGuard, dashboard.js
+ * Dashboard analitik publik, membaca data melalui PGStore.
  * ============================================================ */
 (function () {
   'use strict';
@@ -42,7 +42,7 @@
     return out;
   }
   function originSummary(counts) {
-    var labels = { demo: 'demo', community_report: 'laporan masyarakat', iNaturalist: 'iNaturalist', research: 'penelitian' };
+    var labels = { demo: 'catatan contoh', community_report: 'laporan masyarakat', iNaturalist: 'iNaturalist', research: 'penelitian' };
     var parts = Object.keys(counts).sort().map(function (key) { return (labels[key] || key) + ': ' + fmt(counts[key]); });
     return parts.join(' · ') || 'belum ada data';
   }
@@ -56,13 +56,13 @@
       var remote = PGStore._remote();
       badge.className = 'badge ' + (remote ? (nonDemo ? 'badge-success' : 'badge-warn') : 'badge-warn');
       badge.innerHTML = remote
-        ? '<i class="fa-solid fa-database"></i> Supabase aktif · ' + (nonDemo ? fmt(nonDemo) + ' data non-demo' : 'belum ada data non-demo')
-        : '<i class="fa-solid fa-flask"></i> Mode demonstrasi lokal';
+        ? '<i class="fa-solid fa-database"></i> Penyimpanan terhubung · ' + (nonDemo ? fmt(nonDemo) + ' catatan bersumber' : 'belum ada catatan bersumber')
+        : '<i class="fa-solid fa-database"></i> Data tersimpan lokal';
     }
     if (detail) detail.textContent =
       'Asal perjumpaan penyu: ' + originSummary(turtle) +
       '. Asal budidaya: ' + originSummary(aqua) + '. SST: ' + fmt(D.sst.length) +
-      ' periode (' + originSummary(sst) + '). Data demo dan observasi bersumber dihitung terpisah dari kolom asal data.';
+      ' periode (' + originSummary(sst) + '). Catatan contoh dan data bersumber dihitung terpisah sesuai asalnya.';
   }
   function countBy(rows, keyFn) {
     var m = {};
@@ -107,11 +107,11 @@
     var sstAvg = avg(sstRows.map(function (r) { return r.sst_mean_c; }));
 
     host.innerHTML =
-      PG.ui.statCard({ icon: 'fa-location-crosshairs', tone: 'teal', value: fmt(s.length), label: 'Total Perjumpaan Penyu' }) +
-      PG.ui.statCard({ icon: 'fa-tags', tone: 'aqua', value: fmt(species.length), label: 'Spesies Teridentifikasi' }) +
+      PG.ui.statCard({ icon: 'fa-location-crosshairs', tone: 'teal', value: fmt(s.length), label: 'Catatan Perjumpaan', sub: 'jumlah catatan sesuai filter; bukan estimasi populasi' }) +
+      PG.ui.statCard({ icon: 'fa-tags', tone: 'aqua', value: fmt(species.length), label: 'Spesies pada Catatan' }) +
       PG.ui.statCard({ icon: 'fa-map-location-dot', value: fmt(locs.length), label: 'Lokasi Pengamatan' }) +
       PG.ui.statCard({ icon: 'fa-seedling', tone: 'teal', value: fmt(D.aqua.length), label: 'Lokasi Budidaya', sub: 'di luar pengaruh filter spesies' }) +
-      PG.ui.statCard({ icon: 'fa-temperature-half', tone: 'navy', value: sstAvg == null ? '–' : fmt2(sstAvg) + ' °C', label: 'Rata-rata SST' });
+      PG.ui.statCard({ icon: 'fa-temperature-half', tone: 'navy', value: sstAvg == null ? 'Belum tersedia' : fmt2(sstAvg) + ' °C', label: 'Rata-rata SST' });
   }
 
   /* ---------------- Grafik 1: tren perjumpaan ---------------- */
@@ -231,7 +231,7 @@
     if (!host) return;
     var dates = D.sightings.map(function (r) { return r.date; }).filter(Boolean).sort();
     var max = dates.length ? dates[dates.length - 1] : null;
-    host.innerHTML = '<i class="fa-solid fa-rotate"></i> Pembaruan data terakhir: ' + (max ? PG.util.fmtDate(max) : '–');
+    host.innerHTML = '<i class="fa-solid fa-rotate"></i> Pembaruan data terakhir: ' + (max ? PG.util.fmtDate(max) : 'Belum tersedia');
   }
 
   function bindFilters() {

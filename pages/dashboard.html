@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Ringkasan Analitik Publik — PenyuGuard</title>
-  <meta name="description" content="Dashboard publik PenyuGuard: ringkasan perjumpaan penyu, lokasi budidaya, dan parameter oseanografi yang tersedia.">
+  <title>Ringkasan Analitik Publik, PenyuGuard</title>
+  <meta name="description" content="Ringkasan publik catatan perjumpaan penyu, lokasi budidaya, dan parameter perairan yang tersedia di sekitar Pulau Rinca.">
   <link rel="icon" type="image/png" href="../assets/logo/penyuguard.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -24,9 +24,7 @@
     <div class="pg-container">
       <span class="badge"><i class="fa-solid fa-gauge-high"></i> Ringkasan Publik</span>
       <h1>Ringkasan Analitik Publik</h1>
-      <p>Ringkasan data perjumpaan penyu, budidaya, dan oseanografi di sekitar Pulau Rinca. Halaman ini merangkum
-      PenyuGuard: pemantauan, peta persebaran, oseanografi, serta edukasi. Asal data ditampilkan di bawah;
-      grafik perjumpaan hanya mencakup data berstatus Disetujui.</p>
+      <p>Halaman ini merangkum catatan perjumpaan berstatus Disetujui, lokasi budidaya, dan parameter perairan yang tersedia di sekitar Pulau Rinca. Asal data dijelaskan pada tiap bagian.</p>
     </div>
   </section>
 
@@ -37,10 +35,10 @@
       <!-- Toolbar: info + filter -->
       <div class="dash-toolbar">
         <div class="dash-toolbar-top">
-          <span class="updated" id="dash-updated"><i class="fa-solid fa-rotate"></i> Pembaruan data terakhir: –</span>
+          <span class="updated" id="dash-updated"><i class="fa-solid fa-rotate"></i> Memuat waktu pembaruan…</span>
           <div style="display:flex;gap:8px;flex-wrap:wrap">
             <span class="badge badge-info" id="dash-origin-badge"><i class="fa-solid fa-database"></i> Memeriksa sumber data…</span>
-            <span class="badge badge-success"><i class="fa-solid fa-circle-check"></i> Rekaman publik · sumber tercantum</span>
+            <span class="badge badge-success"><i class="fa-solid fa-circle-check"></i> Catatan publik · sumber tercantum</span>
           </div>
         </div>
         <div class="filter-bar">
@@ -64,9 +62,9 @@
       </div>
 
       <div class="pg-grid" style="margin:18px 0 22px;grid-template-columns:repeat(auto-fit,minmax(180px,1fr))">
-        <a class="card card-pad card-hover" href="oceanographic.html"><strong><i class="fa-solid fa-temperature-half" style="color:var(--pg-orange)"></i> SST</strong><p class="text-sm text-muted mt-8">Suhu permukaan laut dan grid peta.</p></a>
-        <a class="card card-pad card-hover" href="oceanographic.html#parameter-ocean"><strong><i class="fa-solid fa-leaf" style="color:var(--pg-teal)"></i> Klorofil-a</strong><p class="text-sm text-muted mt-8">Konsentrasi produktivitas fitoplankton.</p></a>
-        <a class="card card-pad card-hover" href="oceanographic.html#parameter-ocean"><strong><i class="fa-solid fa-water" style="color:var(--pg-ocean)"></i> Salinitas</strong><p class="text-sm text-muted mt-8">Kadar garam pada periode data tersedia.</p></a>
+        <a class="card card-pad card-hover" href="oceanographic.html"><strong><i class="fa-solid fa-temperature-half" style="color:var(--pg-orange)"></i> SST</strong><p class="text-sm text-muted mt-8">Suhu permukaan laut dan peta grid untuk periode yang tersedia.</p></a>
+        <a class="card card-pad card-hover" href="oceanographic.html#parameter-ocean"><strong><i class="fa-solid fa-leaf" style="color:var(--pg-teal)"></i> Klorofil-a</strong><p class="text-sm text-muted mt-8">Konsentrasi klorofil-a pada periode yang tersedia.</p></a>
+        <a class="card card-pad card-hover" href="oceanographic.html#parameter-ocean"><strong><i class="fa-solid fa-water" style="color:var(--pg-ocean)"></i> Salinitas</strong><p class="text-sm text-muted mt-8">Nilai salinitas pada periode yang tersedia.</p></a>
       </div>
 
       <!-- Kartu ringkasan -->
@@ -76,12 +74,12 @@
       <div class="chart-duo">
         <div class="chart-card">
           <h3>Tren Perjumpaan Penyu per Bulan</h3>
-          <p class="chart-sub">Jumlah rekaman perjumpaan pada periode terpilih; kualitas dan sumber tercantum pada data.</p>
+          <p class="chart-sub">Jumlah catatan perjumpaan pada periode terpilih. Sumber dan mutu identifikasi mengikuti keterangan tiap catatan.</p>
           <div class="chart-box" style="--h:300px"><canvas id="ch-trend"></canvas></div>
         </div>
         <div class="chart-card">
           <h3>Komposisi Spesies Penyu</h3>
-          <p class="chart-sub">Proporsi spesies pada laporan perjumpaan terfilter.</p>
+          <p class="chart-sub">Komposisi spesies dalam catatan yang sesuai dengan filter.</p>
           <div class="chart-box" style="--h:300px"><canvas id="ch-species"></canvas></div>
         </div>
       </div>

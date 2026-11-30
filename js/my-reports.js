@@ -1,5 +1,5 @@
 /* ============================================================
- * PenyuGuard — my-reports.js
+ * PenyuGuard, my-reports.js
  * Riwayat laporan milik pengguna + filter status, pencarian
  * lokasi, dan modal detail dengan timeline status.
  * ============================================================ */
@@ -19,7 +19,7 @@
 
   function badgeLg(status) {
     var m = PG.util.statusMeta(status);
-    return '<span class="badge badge-lg ' + m[0] + '"><i class="fa-solid ' + m[1] + '"></i> ' + PG.util.esc(status || '-') + '</span>';
+    return '<span class="badge badge-lg ' + m[0] + '"><i class="fa-solid ' + m[1] + '"></i> ' + PG.util.esc(status || 'Tidak tersedia') + '</span>';
   }
 
   /* ---------------- Timeline status visual ---------------- */
@@ -77,7 +77,7 @@
       mount.innerHTML = PG.ui.emptyState(
         'fa-folder-open',
         'Belum ada laporan',
-        'Anda belum mengirimkan laporan penyu. Setiap laporan Anda membantu tim konservasi memetakan kehadiran penyu di Pulau Rinca.',
+        'Anda belum mengirim laporan. Laporan baru dapat dibuat melalui formulir pelaporan.',
         '<a class="btn btn-primary" href="report.html"><i class="fa-solid fa-paper-plane"></i> Buat Laporan Pertama</a>'
       );
       return;
@@ -86,7 +86,7 @@
       mount.innerHTML = PG.ui.emptyState(
         'fa-magnifying-glass',
         'Tidak ada hasil',
-        'Tidak ada laporan yang cocok dengan filter status atau kata kunci lokasi yang dipilih.',
+        'Tidak ada laporan yang sesuai dengan filter dan kata kunci tersebut.',
         '<button type="button" class="btn btn-outline btn-sm" id="rep-reset"><i class="fa-solid fa-filter-circle-xmark"></i> Reset Filter</button>'
       );
       var reset = PG.util.el('#rep-reset');
@@ -108,8 +108,8 @@
         '<div class="rep-main">' +
         '  <div class="rep-no">' + PG.util.esc(r.report_no || r.id) + '</div>' +
         '  <div class="rep-meta">' +
-        '    <span><i class="fa-solid fa-tag"></i>' + PG.util.esc(r.incident_type || '-') + '</span>' +
-        '    <span><i class="fa-solid fa-location-dot"></i>' + PG.util.esc(r.location_name || '-') + '</span>' +
+        '    <span><i class="fa-solid fa-tag"></i>' + PG.util.esc(r.incident_type || 'Tidak tersedia') + '</span>' +
+        '    <span><i class="fa-solid fa-location-dot"></i>' + PG.util.esc(r.location_name || 'Tidak tersedia') + '</span>' +
         '    <span><i class="fa-solid fa-calendar"></i>Dikirim: ' + PG.util.esc(PG.util.fmtDateTime(r.created_at)) + '</span>' +
         '  </div>' +
         '</div>' +
@@ -151,7 +151,7 @@
 
     var coords = (r.lat != null && r.lat !== '' && r.lng != null && r.lng !== '')
       ? PG.util.esc(r.lat) + ', ' + PG.util.esc(r.lng)
-      : '-';
+      : 'Tidak tersedia';
 
     PG.ui.openModal({
       size: 'lg',
@@ -162,13 +162,13 @@
         badgeLg(r.status) +
         '</div>' +
         '<div class="detail-grid">' +
-        dtItem('Jenis Kejadian', PG.util.esc(r.incident_type || '-')) +
+        dtItem('Jenis Kejadian', PG.util.esc(r.incident_type || 'Tidak tersedia')) +
         (r.species ? dtItem('Spesies', PG.util.esc(r.species)) : '') +
-        dtItem('Kondisi Penyu', PG.util.esc(r.condition || '-')) +
+        dtItem('Kondisi Penyu', PG.util.esc(r.condition || 'Tidak tersedia')) +
         dtItem('Waktu Kejadian', PG.util.esc(PG.util.fmtDateTime(r.incident_datetime))) +
-        dtItem('Lokasi', PG.util.esc(r.location_name || '-')) +
+        dtItem('Lokasi', PG.util.esc(r.location_name || 'Tidak tersedia')) +
         dtItem('Koordinat', coords) +
-        dtItem('Deskripsi', PG.util.esc(r.description || 'Tidak ada deskripsi.'), true) +
+        dtItem('Deskripsi', PG.util.esc(r.description || 'Pelapor tidak menambahkan deskripsi.'), true) +
         dtItem('Foto Dokumentasi', photoHtml, true) +
         '</div>' +
         trackHtml(r.status) +

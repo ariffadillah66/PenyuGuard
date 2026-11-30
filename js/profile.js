@@ -1,6 +1,6 @@
 /* ============================================================
- * PenyuGuard — profile.js
- * Halaman profil: kartu profil, foto, edit data, ubah password,
+ * PenyuGuard, profile.js
+ * Halaman profil: kartu profil, foto, edit data, ubah kata sandi,
  * statistik laporan, dan riwayat aktivitas.
  * ============================================================ */
 (function () {
@@ -32,7 +32,7 @@
       : PG.util.esc(PG.util.initials(u.full_name));
 
     PG.util.el('#ph-name').textContent = u.full_name || 'Pengguna PenyuGuard';
-    PG.util.el('#ph-mail').textContent = u.email || '-';
+    PG.util.el('#ph-mail').textContent = u.email || 'Tidak tersedia';
 
     var roleCls = u.role === 'admin' ? ' role-admin' : u.role === 'operator' ? ' role-operator' : '';
     var statusBadge = u.status === 'active'
@@ -54,10 +54,10 @@
     badge.innerHTML = failed
       ? '<i class="fa-solid fa-triangle-exclamation"></i> Supabase terputus'
       : remote ? '<i class="fa-solid fa-cloud"></i> Supabase aktif'
-        : '<i class="fa-solid fa-hard-drive"></i> Demo lokal';
+        : '<i class="fa-solid fa-hard-drive"></i> Tersimpan di peramban ini';
     badge.title = failed ? 'Supabase dikonfigurasi tetapi koneksi gagal.'
       : remote ? 'Data profil dan laporan menggunakan Supabase.'
-        : 'Data profil dan laporan disimpan lokal di browser ini.';
+        : 'Data profil dan laporan tersimpan di peramban ini.';
   }
 
   /* ---------------- Statistik laporan ---------------- */
@@ -130,7 +130,7 @@
         '  <div class="field">' +
         '    <label for="ep-email">Email</label>' +
         '    <input class="input" type="email" id="ep-email" value="' + PG.util.esc(u.email || '') + '" disabled>' +
-        '    <span class="hint">Email tidak dapat diubah pada Mode Demonstrasi.</span>' +
+        '    <span class="hint">Email akun ini tidak dapat diubah.</span>' +
         '  </div>' +
         '  <div class="field">' +
         '    <label for="ep-phone">Nomor Telepon</label>' +
@@ -170,7 +170,7 @@
             PG.renderNav();
             PG.toast('Profil berhasil diperbarui.', 'success');
           } catch (err) {
-            errBox.innerHTML = '<i class="fa-solid fa-circle-exclamation"></i><span>' + PG.util.esc(err.message || 'Gagal menyimpan.') + '</span>';
+            errBox.innerHTML = '<i class="fa-solid fa-circle-exclamation"></i><span>' + PG.util.esc(err.message || 'Perubahan profil belum tersimpan. Coba lagi.') + '</span>';
             errBox.style.display = 'flex';
             btn.disabled = false;
           }
@@ -179,7 +179,7 @@
     });
   }
 
-  /* ---------------- Modal: ubah password ---------------- */
+  /* ---------------- Modal: ubah kata sandi ---------------- */
   function openPasswordModal() {
     PG.ui.openModal({
       title: 'Ubah Kata Sandi',
@@ -213,7 +213,7 @@
         '</form>',
       footer:
         '<button class="btn btn-outline" data-cp-cancel>Batal</button>' +
-        '<button class="btn btn-primary" data-cp-save><i class="fa-solid fa-shield-halved"></i> Perbarui Password</button>',
+        '<button class="btn btn-primary" data-cp-save><i class="fa-solid fa-shield-halved"></i> Perbarui Kata Sandi</button>',
       onOpen: function (ov, close) {
         bindPwToggle(ov);
         ov.querySelector('[data-cp-cancel]').addEventListener('click', close);

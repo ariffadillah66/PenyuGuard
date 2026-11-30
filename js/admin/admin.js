@@ -1,5 +1,5 @@
 /* ============================================================
- * PenyuGuard — admin/admin.js
+ * PenyuGuard, admin/admin.js
  * Shell Konsol Admin: sidebar, topbar, footer + inisialisasi
  * halaman Dashboard, Log Aktivitas, dan Pengaturan.
  * ------------------------------------------------------------
@@ -18,6 +18,14 @@ window.PGAdmin = window.PGAdmin || {};
   window.PG = window.PG || {};
   var PG = window.PG;
 
+  function displayLogDetail(value) {
+    return String(value || '')
+      .replace(/Login berhasil \(mode demo\)/gi, 'Login berhasil melalui penyimpanan lokal')
+      .replace(/mode demo/gi, 'penyimpanan lokal')
+      .replace(/mode demonstrasi/gi, 'penyimpanan lokal')
+      .replace(/kata sandi awal demonstrasi/gi, 'kata sandi awal');
+  }
+
   if (!PG.util) {
     function esc(v) {
       return String(v == null ? '' : v).replace(/[&<>"']/g, function (c) {
@@ -31,12 +39,12 @@ window.PGAdmin = window.PGAdmin || {};
       fmtDate: function (iso) {
         if (!iso) return '-';
         var d = new Date(iso);
-        return isNaN(d) ? '-' : d.toLocaleDateString('id-ID', { day: 'numeric', month: 'long', year: 'numeric' });
+        return isNaN(d) ? 'Tidak tersedia' : d.toLocaleDateString('id-ID', { day: 'numeric', month: 'long', year: 'numeric' });
       },
       fmtDateShort: function (iso) {
         if (!iso) return '-';
         var d = new Date(iso);
-        return isNaN(d) ? '-' : d.toLocaleDateString('id-ID', { day: '2-digit', month: 'short', year: 'numeric' });
+        return isNaN(d) ? 'Tidak tersedia' : d.toLocaleDateString('id-ID', { day: '2-digit', month: 'short', year: 'numeric' });
       },
       fmtDateTime: function (iso) {
         if (!iso) return '-';
@@ -133,14 +141,14 @@ window.PGAdmin = window.PGAdmin || {};
   PGAdmin.countBy = function (rows, key) {
     var out = {};
     (rows || []).forEach(function (r) {
-      var k = r[key] == null ? '-' : r[key];
+      var k = r[key] == null ? 'Tidak tersedia' : r[key];
       out[k] = (out[k] || 0) + 1;
     });
     return out;
   };
   PGAdmin.roleChip = function (role) {
     var r = String(role || '').toLowerCase();
-    var lbl = ROLE_LABEL[r] || role || '-';
+    var lbl = ROLE_LABEL[r] || role || 'Tidak tersedia';
     return '<span class="role-chip role-' + PG.util.esc(r) + '">' + PG.util.esc(lbl) + '</span>';
   };
 
@@ -292,13 +300,13 @@ window.PGAdmin = window.PGAdmin || {};
         chip.className = 'badge ' + (failed ? 'badge-danger' : remote ? 'badge-success' : 'badge-warn') + ' adm-demo-chip';
         chip.innerHTML = failed ? '<i class="fa-solid fa-triangle-exclamation"></i> Supabase Terputus' : remote
           ? '<i class="fa-solid fa-cloud"></i> Supabase Aktif'
-          : '<i class="fa-solid fa-hard-drive"></i> Demo Lokal';
+          : '<i class="fa-solid fa-hard-drive"></i> Tersimpan lokal';
         chip.title = failed ? 'Supabase dikonfigurasi, tetapi koneksi gagal.' : remote
           ? 'Data dibaca dan disimpan melalui Supabase.'
-          : 'Data disimpan di localStorage browser ini dan belum tersinkronisasi ke Supabase.';
+          : 'Data disimpan di localStorage peramban ini dan belum tersinkronisasi ke Supabase.';
       });
       if (footer) {
-        var note = failed ? 'Supabase gagal terhubung' : remote ? 'Supabase terhubung' : 'Demo lokal pada browser';
+        var note = failed ? 'Penyimpanan tidak terhubung' : remote ? 'Penyimpanan terhubung' : 'Tersimpan di peramban ini';
         var first = footer.querySelector('span');
         if (first) first.innerHTML = '<strong>Konsol Admin PenyuGuard</strong> • ' + note;
       }
@@ -311,7 +319,7 @@ window.PGAdmin = window.PGAdmin || {};
     var v = (window.PGConfig && PGConfig.version) || '1.0.0';
     f.innerHTML =
       '<span><strong>Konsol Admin PenyuGuard</strong> • v' + esc(v) + ' • Memeriksa penyimpanan…</span>' +
-      '<span>© 2026 PenyuGuard — Marine Conservation Analytics Platform</span>';
+      '<span>© 2026 PenyuGuard, Marine Conservation Analytics Platform</span>';
     updateStorageMode();
   }
 
@@ -383,13 +391,13 @@ window.PGAdmin = window.PGAdmin || {};
       body:
         '<div class="mb-12">' + PG.util.statusBadge(r.status) + '</div>' +
         '<div class="adm-info-grid">' +
-        '  <div><span class="info-label">Jenis Kejadian</span><div class="info-value">' + esc(r.incident_type || '-') + '</div></div>' +
-        '  <div><span class="info-label">Pelapor</span><div class="info-value">' + esc(r.user_name || '-') + '</div></div>' +
-        '  <div><span class="info-label">Spesies</span><div class="info-value">' + esc(r.species || '-') + '</div></div>' +
-        '  <div><span class="info-label">Kondisi</span><div class="info-value">' + esc(r.condition || '-') + '</div></div>' +
-        '  <div class="span-2"><span class="info-label">Lokasi</span><div class="info-value">' + esc(r.location_name || '-') + '</div></div>' +
+        '  <div><span class="info-label">Jenis Kejadian</span><div class="info-value">' + esc(r.incident_type || 'Tidak tersedia') + '</div></div>' +
+        '  <div><span class="info-label">Pelapor</span><div class="info-value">' + esc(r.user_name || 'Tidak tersedia') + '</div></div>' +
+        '  <div><span class="info-label">Spesies</span><div class="info-value">' + esc(r.species || 'Tidak tersedia') + '</div></div>' +
+        '  <div><span class="info-label">Kondisi</span><div class="info-value">' + esc(r.condition || 'Tidak tersedia') + '</div></div>' +
+        '  <div class="span-2"><span class="info-label">Lokasi</span><div class="info-value">' + esc(r.location_name || 'Tidak tersedia') + '</div></div>' +
         '  <div class="span-2"><span class="info-label">Tanggal Kejadian</span><div class="info-value">' + esc(PG.util.fmtDateTime(r.incident_datetime)) + '</div></div>' +
-        '  <div class="span-2"><span class="info-label">Deskripsi</span><div class="info-value" style="font-weight:400;line-height:1.7">' + esc(r.description || '-') + '</div></div>' +
+        '  <div class="span-2"><span class="info-label">Deskripsi</span><div class="info-value" style="font-weight:400;line-height:1.7">' + esc(r.description || 'Tidak tersedia') + '</div></div>' +
         '</div>',
       footer:
         '<button class="btn btn-outline" data-close>Tutup</button>' +
@@ -434,7 +442,7 @@ window.PGAdmin = window.PGAdmin || {};
       elCharts.innerHTML =
         '<div class="adm-2col mt-20">' +
         '  <div class="chart-card">' +
-        '    <h3><i class="fa-solid fa-chart-line"></i> Perjumpaan Penyu — 12 Bulan Terakhir</h3>' +
+        '    <h3><i class="fa-solid fa-chart-line"></i> Perjumpaan Penyu, 12 Bulan Terakhir</h3>' +
         '    <p class="chart-sub">Jumlah catatan perjumpaan penyu per bulan pada penyimpanan aktif</p>' +
         '    <div class="chart-box" style="--h:300px"><canvas id="chart-sightings"></canvas></div>' +
         '  </div>' +
@@ -445,7 +453,7 @@ window.PGAdmin = window.PGAdmin || {};
         '  </div>' +
         '</div>' +
         '<div class="chart-card mt-20">' +
-        '  <h3><i class="fa-solid fa-chart-column"></i> Aktivitas Sistem — 14 Hari Terakhir</h3>' +
+        '  <h3><i class="fa-solid fa-chart-column"></i> Aktivitas Sistem, 14 Hari Terakhir</h3>' +
         '  <p class="chart-sub">Jumlah aktivitas tercatat pada log sistem per hari</p>' +
         '  <div class="chart-box" style="--h:240px"><canvas id="chart-activity"></canvas></div>' +
         '</div>';
@@ -540,8 +548,8 @@ window.PGAdmin = window.PGAdmin || {};
         mount: 'adm-recent',
         columns: [
           { label: 'Nomor', render: function (r) { return '<strong class="text-strong">' + esc(r.report_no) + '</strong>'; } },
-          { label: 'Jenis', render: function (r) { return esc(r.incident_type || '-'); } },
-          { label: 'Pelapor', render: function (r) { return esc(r.user_name || '-'); } },
+          { label: 'Jenis', render: function (r) { return esc(r.incident_type || 'Tidak tersedia'); } },
+          { label: 'Pelapor', render: function (r) { return esc(r.user_name || 'Tidak tersedia'); } },
           { label: 'Status', render: function (r) { return PG.util.statusBadge(r.status); } },
           { label: 'Tanggal', render: function (r) { return esc(PG.util.fmtDateShort(r.created_at)); } },
           { label: '', render: function (r) { return '<button class="btn btn-ghost btn-sm" data-detail="' + esc(r.id) + '"><i class="fa-solid fa-eye"></i> Detail</button>'; } }
@@ -570,8 +578,8 @@ window.PGAdmin = window.PGAdmin || {};
         tlHost.innerHTML = items.length
           ? items.map(function (l) {
             return '<li><span class="tl-time">' + esc(PG.util.fmtDateTime(l.timestamp)) + '</span>' +
-              '<div class="tl-title">' + esc(l.action || '-') + '</div>' +
-              '<div class="tl-desc">' + esc(l.target || '') + (l.detail ? ' — ' + esc(l.detail) : '') + '</div></li>';
+              '<div class="tl-title">' + esc(l.action || 'Tidak tersedia') + '</div>' +
+              '<div class="tl-desc">' + esc(l.target || '') + (l.detail ? ', ' + esc(displayLogDetail(l.detail)) : '') + '</div></li>';
           }).join('')
           : '<li><span class="tl-desc">Belum ada aktivitas tercatat.</span></li>';
       }
@@ -589,7 +597,7 @@ window.PGAdmin = window.PGAdmin || {};
   }
 
   /* ==========================================================
-   * 4. Log aktivitas (activity-logs.html — admin only)
+   * 4. Log aktivitas (activity-logs.html, admin only)
    * ========================================================== */
   async function initActivityLogs() {
     var mountFilter = document.getElementById('logs-filter');
@@ -642,11 +650,11 @@ window.PGAdmin = window.PGAdmin || {};
         mount: 'logs-table',
         columns: [
           { label: 'Waktu', render: function (l) { return esc(PG.util.fmtDateTime(l.timestamp)); } },
-          { label: 'Aktor', render: function (l) { return esc(l.actor || '-'); } },
+          { label: 'Aktor', render: function (l) { return esc(l.actor || 'Tidak tersedia'); } },
           { label: 'Peran', render: function (l) { return PGAdmin.roleChip(l.role); } },
-          { label: 'Aksi', render: function (l) { return '<span class="badge badge-info">' + esc(l.action || '-') + '</span>'; } },
-          { label: 'Target', render: function (l) { return esc(l.target || '-'); } },
-          { label: 'Detail', render: function (l) { return '<div class="truncate" style="max-width:300px" title="' + esc(l.detail || '') + '">' + esc(l.detail || '-') + '</div>'; } }
+          { label: 'Aksi', render: function (l) { return '<span class="badge badge-info">' + esc(l.action || 'Tidak tersedia') + '</span>'; } },
+          { label: 'Target', render: function (l) { return esc(l.target || 'Tidak tersedia'); } },
+          { label: 'Detail', render: function (l) { return '<div class="truncate" style="max-width:300px" title="' + esc(displayLogDetail(l.detail)) + '">' + esc(displayLogDetail(l.detail) || 'Tidak tersedia') + '</div>'; } }
         ],
         rows: rows,
         emptyIcon: 'fa-clock-rotate-left',
@@ -701,7 +709,7 @@ window.PGAdmin = window.PGAdmin || {};
   }
 
   /* ==========================================================
-   * 5. Pengaturan (settings.html — admin only)
+   * 5. Pengaturan (settings.html, admin only)
    * ========================================================== */
   async function initSettings() {
     var s = PGStore.settings.get();
@@ -727,14 +735,14 @@ window.PGAdmin = window.PGAdmin || {};
     var integ = document.getElementById('set-integrasi');
     if (integ) {
       if (window.PGConfig && PGConfig.isConfigured && PGConfig.connectionError) {
-        integ.innerHTML = '<div class="alert alert-danger"><i class="fa-solid fa-triangle-exclamation"></i><span>Kredensial Supabase terisi, tetapi koneksi gagal. Mode demo tidak diaktifkan. Periksa konfigurasi dan koneksi.</span></div>';
+        integ.innerHTML = '<div class="alert alert-danger"><i class="fa-solid fa-triangle-exclamation"></i><span>Penyimpanan Supabase tidak dapat dijangkau. Data belum tersinkronisasi. Periksa koneksi atau hubungi pengelola.</span></div>';
       } else if (window.PGConfig && PGConfig.isConfigured) {
         integ.innerHTML =
           '<div class="mb-12"><span class="badge badge-success"><i class="fa-solid fa-circle-check"></i> Supabase aktif</span></div>' +
           '<p class="text-sm text-muted" style="line-height:1.7">Terhubung ke <code>' + esc(PGConfig.url) + '</code>. Autentikasi, database, dan storage berjalan pada Supabase sesuai <code>database/schema.sql</code>.</p>';
       } else {
         integ.innerHTML =
-          '<div class="alert alert-info"><i class="fa-solid fa-circle-info"></i><span>Supabase belum dikonfigurasi. Saat ini autentikasi dan data berjalan di <strong>Mode Demonstrasi lokal</strong> pada browser ini.</span></div>';
+          '<div class="alert alert-info"><i class="fa-solid fa-circle-info"></i><span>Akun dan data saat ini tersimpan di peramban ini dan tidak tersinkronisasi ke penyimpanan bersama.</span></div>';
       }
     }
 
@@ -759,10 +767,10 @@ window.PGAdmin = window.PGAdmin || {};
     if (resetBtn) {
       resetBtn.addEventListener('click', async function () {
         var ok = await PG.ui.confirm({
-          title: 'Reset Data Demonstrasi',
+          title: 'Hapus data lokal',
           danger: true,
           okLabel: 'Ya, Reset Data',
-          message: 'Data demo yang tersimpan lokal pada browser ini beserta sesi lokal akan <strong>dihapus</strong>. Data Supabase tidak dihapus. Tindakan ini tidak dapat dibatalkan. Lanjutkan?'
+          message: 'Data contoh dan sesi yang tersimpan di peramban ini akan <strong>dihapus</strong>. Data pada penyimpanan bersama tidak terpengaruh. Tindakan ini tidak dapat dibatalkan. Lanjutkan?'
         });
         if (!ok) return;
         PGStore.resetDemo();

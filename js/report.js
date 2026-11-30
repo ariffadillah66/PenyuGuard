@@ -1,7 +1,7 @@
 /* ============================================================
- * PenyuGuard — report.js
+ * PenyuGuard, report.js
  * Formulir pelaporan publik (wajib login via body[data-require]).
- * Laporan baru berstatus "Menunggu Verifikasi" — tidak langsung
+ * Laporan baru berstatus "Menunggu Verifikasi", tidak langsung
  * tampil di peta/statistik publik sebelum Disetujui.
  * ============================================================ */
 document.addEventListener('DOMContentLoaded', async () => {
@@ -28,8 +28,8 @@ document.addEventListener('DOMContentLoaded', async () => {
   /* ---------- Isi select ---------- */
   var selType = document.getElementById('r-type');
   var selCondition = document.getElementById('r-condition');
-  if (selType) selType.innerHTML = PG.optionHtml(PG.INCIDENT_TYPES, '', '— Pilih jenis kejadian —');
-  if (selCondition) selCondition.innerHTML = PG.optionHtml(PG.CONDITIONS, '', '— Pilih kondisi penyu —');
+  if (selType) selType.innerHTML = PG.optionHtml(PG.INCIDENT_TYPES, '', 'Pilih jenis kejadian');
+  if (selCondition) selCondition.innerHTML = PG.optionHtml(PG.CONDITIONS, '', 'Pilih kondisi penyu');
 
   /* ---------- Default waktu kejadian = sekarang ---------- */
   function nowLocalValue() {
@@ -46,7 +46,7 @@ document.addEventListener('DOMContentLoaded', async () => {
   if (btnGeo) {
     btnGeo.addEventListener('click', function () {
       if (!navigator.geolocation) {
-        PG.toast('Peramban Anda tidak mendukung geolokasi. Isi koordinat secara manual.', 'warn');
+        PG.toast('Peramban ini tidak mendukung akses lokasi. Masukkan koordinat secara manual.', 'warn');
         return;
       }
       PG.toast('Mengambil lokasi perangkat…', 'info');
@@ -55,11 +55,11 @@ document.addEventListener('DOMContentLoaded', async () => {
         var lng = document.getElementById('r-lng');
         if (lat) lat.value = Number(pos.coords.latitude).toFixed(6);
         if (lng) lng.value = Number(pos.coords.longitude).toFixed(6);
-        PG.toast('Koordinat berhasil diambil dari GPS perangkat.', 'success');
+        PG.toast('Lokasi perangkat berhasil dicatat.', 'success');
       }, function (err) {
         var msg = err && err.code === 1
-          ? 'Izin lokasi ditolak. Isi koordinat secara manual.'
-          : 'Gagal mengambil lokasi. Isi koordinat secara manual.';
+          ? 'Akses lokasi tidak diizinkan. Masukkan koordinat secara manual.'
+          : 'Lokasi tidak dapat diambil. Masukkan koordinat secara manual.';
         PG.toast(msg, 'warn');
       }, { enableHighAccuracy: true, timeout: 12000, maximumAge: 0 });
     });
@@ -72,14 +72,36 @@ document.addEventListener('DOMContentLoaded', async () => {
   var photoPreview = document.getElementById('photo-preview');
   var photoImg = document.getElementById('photo-img');
   var photoMeta = document.getElementById('photo-meta');
+  var photoUploadMode = document.getElementById('photo-mode-upload');
+  var photoCameraMode = document.getElementById('photo-mode-camera');
+  var photoCamera = document.getElementById('photo-camera');
+  var photoCameraVideo = document.getElementById('photo-camera-video');
+  var photoCameraStream = null;
+
+  function stopPhotoCamera() {
+    if (photoCameraStream) {
+      photoCameraStream.getTracks().forEach(function (track) { track.stop(); });
+      photoCameraStream = null;
+    }
+    if (photoCameraVideo) photoCameraVideo.srcObject = null;
+    if (photoCamera) photoCamera.hidden = true;
+  }
+  function setPhotoMode(mode) {
+    if (photoUploadMode) photoUploadMode.classList.toggle('active', mode === 'upload');
+    if (photoCameraMode) photoCameraMode.classList.toggle('active', mode === 'camera');
+    if (photoDrop) photoDrop.hidden = mode !== 'upload';
+    if (photoCamera) photoCamera.hidden = mode !== 'camera';
+  }
 
   function setPhotoError(msg) {
     if (photoError) { photoError.textContent = msg || ''; photoError.classList.toggle('show', !!msg); }
   }
   function clearPhoto() {
+    stopPhotoCamera();
     photo.dataUrl = ''; photo.name = ''; photo.size = 0;
     if (photoPreview) photoPreview.hidden = true;
     if (photoInput) photoInput.value = '';
+    setPhotoMode('upload');
     setPhotoError('');
   }
   function loadPhoto(file) {
@@ -101,6 +123,8 @@ document.addEventListener('DOMContentLoaded', async () => {
       photo.size = file.size || 0;
       if (photoImg) photoImg.src = dataUrl;
       if (photoPreview) photoPreview.hidden = false;
+      stopPhotoCamera();
+      if (photoDrop) photoDrop.hidden = true;
       var kb = photo.size < 1024 * 1024 ? (photo.size / 1024).toFixed(1) + ' KB' : (photo.size / (1024 * 1024)).toFixed(2) + ' MB';
       if (photoMeta) photoMeta.textContent = photo.name + ' • ' + kb;
       setPhotoError('');
@@ -108,6 +132,52 @@ document.addEventListener('DOMContentLoaded', async () => {
       setPhotoError('Gagal membaca berkas. Coba berkas lain.');
     });
   }
+  if (photoUploadMode) photoUploadMode.addEventListener('click', function () {
+    clearPhoto();
+    setPhotoMode('upload');
+  });
+  if (photoCameraMode) photoCameraMode.addEventListener('click', async function () {
+    clearPhoto();
+    setPhotoMode('camera');
+    setPhotoError('');
+    try {
+      if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) throw new Error('Kamera tidak didukung peramban ini.');
+      photoCameraStream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'environment' }, audio: false });
+      if (photoCameraVideo) {
+        photoCameraVideo.srcObject = photoCameraStream;
+        await photoCameraVideo.play();
+      }
+    } catch (err) {
+      stopPhotoCamera();
+      setPhotoMode('upload');
+      setPhotoError('Kamera tidak dapat dibuka. Periksa izin peramban atau pilih berkas foto.');
+    }
+  });
+  var photoCapture = document.getElementById('photo-camera-capture');
+  if (photoCapture) photoCapture.addEventListener('click', function () {
+    if (!photoCameraVideo || !photoCameraVideo.videoWidth) {
+      setPhotoError('Kamera belum siap. Tunggu gambar kamera muncul, lalu coba lagi.');
+      return;
+    }
+    var canvas = document.createElement('canvas');
+    canvas.width = photoCameraVideo.videoWidth;
+    canvas.height = photoCameraVideo.videoHeight;
+    canvas.getContext('2d').drawImage(photoCameraVideo, 0, 0);
+    canvas.toBlob(function (blob) {
+      if (!blob) {
+        setPhotoError('Foto kamera gagal diproses. Coba ambil ulang.');
+        return;
+      }
+      var file = new File([blob], 'foto-penyu-' + Date.now() + '.jpg', { type: 'image/jpeg' });
+      loadPhoto(file);
+    }, 'image/jpeg', 0.92);
+  });
+  var photoCameraClose = document.getElementById('photo-camera-close');
+  if (photoCameraClose) photoCameraClose.addEventListener('click', function () {
+    stopPhotoCamera();
+    setPhotoMode('upload');
+    setPhotoError('');
+  });
   if (photoInput) photoInput.addEventListener('change', function () { loadPhoto(photoInput.files && photoInput.files[0]); });
   if (photoDrop) {
     ['dragenter', 'dragover'].forEach(function (ev) {
@@ -141,33 +211,33 @@ document.addEventListener('DOMContentLoaded', async () => {
 
     var loc = document.getElementById('r-location');
     if (!loc.value.trim()) {
-      invalid.push(markError(loc, 'Lokasi kejadian wajib diisi.'));
+      invalid.push(markError(loc, 'Masukkan lokasi kejadian.'));
     }
 
     var lat = document.getElementById('r-lat');
     var latV = lat.value.trim();
     if (latV === '' || isNaN(Number(latV))) {
-      invalid.push(markError(lat, 'Latitude wajib diisi (angka).'));
+      invalid.push(markError(lat, 'Lintang wajib diisi dengan angka.'));
     } else if (Number(latV) < -90 || Number(latV) > 90) {
-      invalid.push(markError(lat, 'Latitude harus di rentang -90 sampai 90.'));
+      invalid.push(markError(lat, 'Lintang harus berada pada rentang −90 hingga 90.'));
     }
 
     var lng = document.getElementById('r-lng');
     var lngV = lng.value.trim();
     if (lngV === '' || isNaN(Number(lngV))) {
-      invalid.push(markError(lng, 'Longitude wajib diisi (angka).'));
+      invalid.push(markError(lng, 'Bujur wajib diisi dengan angka.'));
     } else if (Number(lngV) < -180 || Number(lngV) > 180) {
-      invalid.push(markError(lng, 'Longitude harus di rentang -180 sampai 180.'));
+      invalid.push(markError(lng, 'Bujur harus berada pada rentang −180 hingga 180.'));
     }
 
     var type = document.getElementById('r-type');
     if (!type.value) {
-      invalid.push(markError(type, 'Pilih jenis kejadian.'));
+      invalid.push(markError(type, 'Pilih jenis kejadian sebelum mengirim laporan.'));
     }
 
     var cond = document.getElementById('r-condition');
     if (!cond.value) {
-      invalid.push(markError(cond, 'Pilih kondisi penyu.'));
+      invalid.push(markError(cond, 'Pilih kondisi penyu sebelum mengirim laporan.'));
     }
 
     var desc = document.getElementById('r-desc');
@@ -183,12 +253,12 @@ document.addEventListener('DOMContentLoaded', async () => {
     e.preventDefault();
     if (submitting) return;
     if (!PGAuth.user) {
-      PG.toast('Sesi berakhir. Silakan login kembali.', 'warn');
+      PG.toast('Sesi Anda telah berakhir. Masuk kembali untuk mengirim laporan.', 'warn');
       return;
     }
     var invalid = validate();
     if (invalid.length) {
-      PG.toast('Periksa kembali isian yang ditandai merah.', 'error');
+      PG.toast('Periksa kolom yang ditandai, lalu kirim kembali.', 'error');
       invalid[0].scrollIntoView({ behavior: 'smooth', block: 'center' });
       return;
     }
@@ -229,7 +299,7 @@ document.addEventListener('DOMContentLoaded', async () => {
       showSuccess(saved);
     } catch (err) {
       console.warn('[PenyuGuard] Gagal mengirim laporan:', err);
-      PG.toast('Gagal mengirim laporan: ' + (err && err.message ? err.message : 'kesalahan tidak diketahui'), 'error');
+      PG.toast('Laporan belum berhasil dikirim: ' + (err && err.message ? err.message : 'Terjadi kendala yang belum dikenali.'), 'error');
     } finally {
       submitting = false;
       if (btnSubmit) {
@@ -242,7 +312,7 @@ document.addEventListener('DOMContentLoaded', async () => {
   /* ---------- Layar sukses ---------- */
   function showSuccess(saved) {
     var noEl = document.getElementById('success-report-no');
-    if (noEl) noEl.textContent = (saved && saved.report_no) || '-';
+    if (noEl) noEl.textContent = (saved && saved.report_no) || 'Tidak tersedia';
     var summary = document.getElementById('success-summary');
     if (summary) {
       var rows = [

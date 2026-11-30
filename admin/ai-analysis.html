@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Analisis AI Penyu — PenyuGuard</title>
-  <meta name="description" content="Identifikasi spesies penyu otomatis berbasis YOLOv8 serta estimasi panjang karapas dan usia pertumbuhan (ArUco Marker &amp; VBGF) pada platform PenyuGuard.">
+  <title>Analisis AI Penyu, PenyuGuard</title>
+  <meta name="description" content="Tinjau deteksi kandidat spesies dari foto dan estimasi yang tersedia. Hasil model bukan identifikasi atau pengukuran terverifikasi.">
   <link rel="icon" type="image/png" href="../assets/logo/penyuguard.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -22,8 +22,9 @@
   <!-- ============ HERO ============ -->
   <section class="page-hero">
     <div class="pg-container">
-      <span id="ai-status" class="badge badge-success badge-lg"><i class="fa-solid fa-circle-check"></i> Layanan AI Aktif</span>      <h1>Analisis Foto Penyu</h1>
-      <p>Unggah foto penyu untuk identifikasi spesies otomatis menggunakan YOLOv8. Jika foto dilengkapi ArUco Marker sebagai acuan skala, sistem juga menghitung estimasi panjang karapas, fase hidup, dan perkiraan usia pertumbuhan berdasarkan kurva Von Bertalanffy (VBGF).</p>
+      <span id="ai-status" class="badge badge-muted badge-lg"><i class="fa-solid fa-circle-notch"></i> Memeriksa layanan analisis</span>
+      <h1>Analisis Foto Penyu</h1>
+      <p>Deteksi foto menampilkan kandidat untuk ditinjau, bukan identifikasi terverifikasi. Marker ArUco dapat menjadi acuan estimasi panjang karapas. Estimasi pertumbuhan memakai parameter awal dan bukan umur kronologis.</p>
       <div class="mt-16" style="display:flex;gap:8px;flex-wrap:wrap">
         <a class="chip" href="education.html#ed-spesies">Penyu Hijau · <em>Chelonia mydas</em></a>
         <a class="chip" href="education.html#ed-spesies">Penyu Sisik · <em>Eretmochelys imbricata</em></a>
@@ -100,7 +101,7 @@
           <!-- Input Ukuran ArUco Marker -->
           <div class="mt-16">
             <label for="marker-size-input" style="display:block;font-size:13.5px;font-weight:600;color:var(--pg-navy);margin-bottom:6px">
-              Ukuran Fisik Sisi ArUco Marker (cm) <span class="text-muted" style="font-weight:400">(opsional untuk hitung panjang & usia)</span>
+              Panjang sisi marker ArUco (cm) <span class="text-muted" style="font-weight:400">(acuan skala foto untuk estimasi panjang)</span>
             </label>
             <input type="number" id="marker-size-input" class="input" value="10" min="1" max="200" step="0.5" placeholder="Contoh: 10">
           </div>
@@ -109,7 +110,7 @@
           <div id="pipeline" hidden class="mt-16">
             <div class="note-strip" style="border-style:solid">
               <i class="fa-solid fa-circle-notch fa-spin"></i>
-              <span>Memproses citra pada server AI Railway…</span>
+              <span>Foto sedang dianalisis. Proses ini dapat memerlukan beberapa saat.</span>
             </div>
           </div>
 
@@ -121,7 +122,7 @@
         <!-- ============ KARTU HASIL (STYLE PENYUGUARD) ============ -->
         <div class="chart-card" id="result-card">
           <h3><i class="fa-solid fa-square-poll-vertical" style="color:var(--pg-ocean)"></i> Hasil Analisis</h3>
-          <p class="chart-sub">Hasil deteksi spesies (YOLOv8), kalibrasi skala ArUco Marker, serta estimasi panjang karapas dan usia (VBGF).</p>
+          <p class="chart-sub">Kandidat deteksi, status marker, serta estimasi yang tersedia. Nilai bukan pengukuran lapangan dan perlu ditafsirkan sesuai batasan model.</p>
 
           <div id="result-empty">
             <div class="empty-state" style="padding:34px 10px">
@@ -142,26 +143,26 @@
 
             <div class="mini-stats mt-16">
               <div class="mini-stat">
-                <span class="ms-label">Prediksi Spesies</span>
-                <span class="ms-value" id="species-value" style="font-size:22px;color:var(--pg-teal-deep)">–</span>
-                <span class="ms-label" id="species-scientific" style="font-style:italic">–</span>
+                <span class="ms-label">Kandidat spesies</span>
+                <span class="ms-value" id="species-value" style="font-size:22px;color:var(--pg-teal-deep)"></span>
+                <span class="ms-label" id="species-scientific" style="font-style:italic"></span>
               </div>
               <div class="mini-stat">
-                <span class="ms-label">Tingkat Keyakinan</span>
-                <span class="mt-8" style="display:block"><span class="badge badge-info badge-lg" id="confidence-value">–</span></span>
+                <span class="ms-label">Skor keyakinan model</span>
+                <span class="mt-8" style="display:block"><span class="badge badge-info badge-lg" id="confidence-value"></span></span>
               </div>
             </div>
 
             <div class="mt-16" style="display:flex;flex-direction:column;gap:10px;font-size:13.8px">
-              <div class="flex-between"><strong style="color:var(--pg-navy)">Kalibrasi ArUco Marker</strong><span id="aruco-status-text" style="text-align:right">–</span></div>
-              <div class="flex-between"><strong style="color:var(--pg-navy)">Estimasi Panjang Karapas</strong><span id="scl-value" style="text-align:right;font-weight:600">–</span></div>
-              <div class="flex-between"><strong style="color:var(--pg-navy)">Estimasi Usia (VBGF)</strong><span id="age-value" style="text-align:right;font-weight:600">–</span></div>
-              <div class="flex-between"><strong style="color:var(--pg-navy)">Fase Hidup</strong><span id="stage-value" style="text-align:right">–</span></div>
+              <div class="flex-between"><strong style="color:var(--pg-navy)">Kalibrasi marker ArUco</strong><span id="aruco-status-text" style="text-align:right"></span></div>
+              <div class="flex-between"><strong style="color:var(--pg-navy)">Estimasi Panjang Karapas</strong><span id="scl-value" style="text-align:right;font-weight:600"></span></div>
+              <div class="flex-between"><strong style="color:var(--pg-navy)">Estimasi Usia (VBGF)</strong><span id="age-value" style="text-align:right;font-weight:600"></span></div>
+              <div class="flex-between"><strong style="color:var(--pg-navy)">Fase Hidup</strong><span id="stage-value" style="text-align:right"></span></div>
             </div>
 
             <div class="note-strip mt-16">
               <i class="fa-solid fa-circle-info"></i>
-              <span id="ai-limitation">Sertakan marker ArUco di samping penyu untuk menghitung panjang karapas dan usia pertumbuhan.</span>
+              <span id="ai-limitation">Panjang dari skala foto merupakan estimasi. VBGF memakai parameter asumsi awal; nilainya bukan umur kronologis atau parameter lokal terverifikasi.</span>
             </div>
 
             <button type="button" class="btn btn-teal btn-block mt-16" id="btn-save">
@@ -174,7 +175,7 @@
       <!-- ============ RIWAYAT ANALISIS ============ -->
       <div class="chart-card mb-20">
         <h3><i class="fa-solid fa-clock-rotate-left" style="color:var(--pg-teal)"></i> Riwayat Analisis</h3>
-        <p class="chart-sub">Daftar hasil identifikasi spesies beserta estimasi panjang karapas dan usia yang tersimpan pada akun Anda.</p>
+        <p class="chart-sub">Daftar hasil model yang tersimpan pada akun. Hasil merupakan kandidat dan estimasi, bukan identifikasi atau pengukuran terverifikasi.</p>
         <div id="history-wrap"></div>
       </div>
     </div>

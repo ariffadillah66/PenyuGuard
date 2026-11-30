@@ -6,7 +6,7 @@
   "role": "admin",
   "action": "Login",
   "target": "Sistem",
-  "detail": "Login berhasil (mode demo)"
+  "detail": "Login berhasil melalui penyimpanan lokal"
  },
  {
   "id": "log_002",
@@ -24,7 +24,7 @@
   "role": "operator",
   "action": "Verifikasi laporan",
   "target": "PG-2026-0004",
-  "detail": "Status: Disetujui — diteruskan ke data utama"
+  "detail": "Status: Disetujui, diteruskan ke data utama"
  },
  {
   "id": "log_004",
@@ -33,7 +33,7 @@
   "role": "operator",
   "action": "Login",
   "target": "Sistem",
-  "detail": "Login berhasil (mode demo)"
+  "detail": "Login berhasil melalui penyimpanan lokal"
  },
  {
   "id": "log_005",
@@ -60,7 +60,7 @@
   "role": "admin",
   "action": "Login",
   "target": "Sistem",
-  "detail": "Login berhasil (mode demo)"
+  "detail": "Login berhasil melalui penyimpanan lokal"
  },
  {
   "id": "log_009",
@@ -78,7 +78,7 @@
   "role": "operator",
   "action": "Verifikasi laporan",
   "target": "PG-2026-0011",
-  "detail": "Status: Ditolak — foto tidak jelas"
+  "detail": "Status: Ditolak, foto tidak jelas"
  },
  {
   "id": "log_011",
@@ -87,7 +87,7 @@
   "role": "user",
   "action": "Login",
   "target": "Sistem",
-  "detail": "Login berhasil (mode demo)"
+  "detail": "Login berhasil melalui penyimpanan lokal"
  },
  {
   "id": "log_012",
@@ -96,7 +96,7 @@
   "role": "user",
   "action": "Kirim laporan",
   "target": "PG-2026-0007",
-  "detail": "Perjumpaan Penyu — Loh Buaya"
+  "detail": "Perjumpaan Penyu, Loh Buaya"
  },
  {
   "id": "log_013",
@@ -114,7 +114,7 @@
   "role": "admin",
   "action": "Tambah data",
   "target": "spatial_locations",
-  "detail": "Menambah Zona Potensial Interaksi — Teluk Wainilu"
+  "detail": "Menambah Zona Potensial Interaksi, Teluk Wainilu"
  },
  {
   "id": "log_015",
@@ -141,7 +141,7 @@
   "role": "admin",
   "action": "Login",
   "target": "Sistem",
-  "detail": "Login berhasil (mode demo)"
+  "detail": "Login berhasil melalui penyimpanan lokal"
  },
  {
   "id": "log_019",

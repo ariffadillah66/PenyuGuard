@@ -1,5 +1,5 @@
 /* ============================================================
- * PenyuGuard — login.js
+ * PenyuGuard, login.js
  * Halaman login (mode demonstrasi / Supabase).
  * ============================================================ */
 (function () {
@@ -37,7 +37,7 @@
         var show = input.type === 'password';
         input.type = show ? 'text' : 'password';
         btn.innerHTML = '<i class="fa-solid ' + (show ? 'fa-eye-slash' : 'fa-eye') + '"></i>';
-        btn.setAttribute('aria-label', show ? 'Sembunyikan password' : 'Tampilkan password');
+        btn.setAttribute('aria-label', show ? 'Sembunyikan kata sandi' : 'Tampilkan kata sandi');
       });
     });
   }
@@ -96,7 +96,7 @@
         pass.value = b.getAttribute('data-password') || '';
         PG.clearFieldErrors(form);
         hideError(errBox);
-        PG.toast('Kredensial demo diisi ke formulir. Klik "Login" untuk masuk.', 'info');
+        PG.toast('Kredensial demo diisi ke formulir. Klik "Masuk" untuk melanjutkan.', 'info');
       });
     });
 
@@ -111,7 +111,7 @@
         ok = false;
       }
       if (pass.value.length < 8) {
-        PG.showFieldError(pass, 'Password minimal 8 karakter.');
+        PG.showFieldError(pass, 'Kata sandi harus terdiri atas sedikitnya 8 karakter.');
         ok = false;
       }
       if (!ok) return;
@@ -119,11 +119,11 @@
       setLoading(submit, true);
       try {
         var user = await PGAuth.login(email.value.trim(), pass.value, remember.checked);
-        PG.toast('Login berhasil! Selamat datang, ' + (user.full_name || 'Pengguna') + '.', 'success');
+        PG.toast('Berhasil masuk. Selamat datang, ' + (user.full_name || 'Pengguna') + '.', 'success');
         setTimeout(function () { window.location.href = redirectTarget(); }, 650);
       } catch (err) {
         setLoading(submit, false);
-        showError(errBox, (err && err.message) ? err.message : 'Terjadi kesalahan saat login.');
+        showError(errBox, (err && err.message) ? err.message : 'Terjadi kesalahan saat masuk.');
       }
     });
   });

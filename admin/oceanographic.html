@@ -2,7 +2,7 @@
 <html lang="id">
 <head>
   <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Data Oseanografi — Admin PenyuGuard</title>
+  <title>Data Oseanografi, Admin PenyuGuard</title>
   <link rel="icon" type="image/png" href="../assets/logo/penyuguard.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -22,7 +22,7 @@
       <div class="adm-page-head">
         <div>
           <h1>Manajemen Data Oseanografi</h1>
-          <p>Impor dan kelola data SST, klorofil-a, dan salinitas untuk analisis oseanografi Pulau Rinca.</p>
+          <p>Impor dan kelola data suhu permukaan laut, klorofil-a, dan salinitas yang tersedia untuk kawasan Pulau Rinca.</p>
         </div>
         <div class="flex gap-8">
           <button class="btn btn-outline" id="btn-import-csv"><i class="fa-solid fa-temperature-half"></i> Impor SST</button>
@@ -37,7 +37,7 @@
 
       <div class="alert alert-info mb-16">
         <i class="fa-solid fa-circle-info"></i>
-        <span>Format CSV menerima kolom <code>bulan,tahun,bulan_angka,sst_mean_c,sst_min_c,sst_max_c</code> atau <code>year,month,sst_mean_c,sst_min_c,sst_max_c</code> — satu baris per bulan. Nilai minimum/maksimum SST boleh kosong; nilai rata-rata wajib ada.
+        <span>Format CSV menerima kolom <code>bulan,tahun,bulan_angka,sst_mean_c,sst_min_c,sst_max_c</code> atau <code>year,month,sst_mean_c,sst_min_c,sst_max_c</code>, satu baris per bulan. Nilai minimum/maksimum SST boleh kosong; nilai rata-rata wajib ada.
         Periode yang sudah ada akan diperbarui; baris tanpa nilai utama atau format tanggal yang valid akan dilewati. Untuk Supabase, jalankan SQL tambahan database/oceanographic_tables.sql terlebih dahulu.</span>
       </div>
 

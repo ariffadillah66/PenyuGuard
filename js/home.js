@@ -1,5 +1,5 @@
 /* ============================================================
- * PenyuGuard — home.js
+ * PenyuGuard, home.js
  * Logika beranda: statistik hero, katalog spesies + detail modal.
  * Statistik dan katalog membaca penyimpanan aktif dengan sumber data terpisah.
  * ============================================================ */
@@ -8,8 +8,8 @@ document.addEventListener('DOMContentLoaded', async function () {
 
   const analyticsStatus = document.getElementById('analytics-status');
   if (analyticsStatus) analyticsStatus.textContent = window.PGConfig && PGConfig.isConfigured
-    ? 'SUMBER DATA AKTIF · ASAL DATA TERCATAT PER ENTRI'
-    : 'DATA DEMONSTRASI · SUMBER TERCATAT PER ENTRI';
+    ? 'ASAL SETIAP CATATAN DICANTUMKAN'
+    : 'CATATAN CONTOH · ASAL DATA DICANTUMKAN';
 
   /* ---------- Statistik hero ---------- */
   try {
@@ -29,11 +29,11 @@ document.addEventListener('DOMContentLoaded', async function () {
 
   /* ---------- Katalog spesies ---------- */
   const IUCN = {
-    CR: ['Critically Endangered — Kritis', 'badge-danger'],
-    EN: ['Endangered — Terancam Punah', 'badge-warn'],
-    VU: ['Vulnerable — Rentan', 'badge-info'],
-    NT: ['Near Threatened — Hampir Terancam', 'badge-muted'],
-    LC: ['Least Concern — Risiko Rendah', 'badge-success']
+    CR: ['Critically Endangered, Kritis', 'badge-danger'],
+    EN: ['Endangered, Terancam Punah', 'badge-warn'],
+    VU: ['Vulnerable, Rentan', 'badge-info'],
+    NT: ['Near Threatened, Hampir Terancam', 'badge-muted'],
+    LC: ['Least Concern, Risiko Rendah', 'badge-success']
   };
   const targetSpecies = ['Chelonia mydas', 'Eretmochelys imbricata'];
   let storedSpecies = [];
@@ -56,6 +56,7 @@ document.addEventListener('DOMContentLoaded', async function () {
     if (stored) Object.entries(stored).forEach(([key, value]) => {
       if (value !== undefined && value !== null && value !== '' && !(Array.isArray(value) && value.length === 0)) merged[key] = value;
     });
+    if (ref.iucn) merged.iucn = ref.iucn;
     return merged;
   });
   const referenceNames = new Set(referenceSpecies.map(sp => sp.scientific));
@@ -75,8 +76,8 @@ document.addEventListener('DOMContentLoaded', async function () {
     grid.innerHTML = speciesList.map(sp => {
       const iucn = IUCN[sp.iucn] || IUCN.LC;
       const localBadge = sp.confirmed_local
-        ? '<span class="badge badge-success"><i class="fa-solid fa-circle-check"></i> Teramati di perairan Komodo</span>'
-        : '<span class="badge badge-warn"><i class="fa-solid fa-circle-question"></i> Kandidat — belum terkonfirmasi lokal</span>';
+        ? '<span class="badge badge-success"><i class="fa-solid fa-circle-check"></i> Ada dalam catatan pengamatan Komodo</span>'
+        : '<span class="badge badge-warn"><i class="fa-solid fa-circle-question"></i> Kandidat, belum terkonfirmasi lokal</span>';
       return `
       <article class="card card-hover species-card" data-id="${PG.util.esc(sp.id)}" tabindex="0" role="button"
                aria-label="Detail ${PG.util.esc(sp.name)}">
@@ -94,7 +95,7 @@ document.addEventListener('DOMContentLoaded', async function () {
           </div>
           <p class="sp-desc">${PG.util.esc(sp.description)}</p>
           <div class="sp-meta">
-            <span><b>Karakteristik:</b> ${PG.util.esc((sp.characteristics && sp.characteristics[0]) || '-')}</span>
+            <span><b>Karakteristik:</b> ${PG.util.esc((sp.characteristics && sp.characteristics[0]) || 'Tidak tersedia')}</span>
             <span><b>Habitat:</b> ${PG.util.esc(sp.habitat)}</span>
           </div>
           <span class="sp-link">Lihat detail spesies <i class="fa-solid fa-arrow-right"></i></span>
@@ -116,10 +117,10 @@ document.addEventListener('DOMContentLoaded', async function () {
               <div>
                 <img src="${PG.util.esc(sp.image)}" alt="Foto ${PG.util.esc(sp.name)}">
                 <h4>Status Konservasi</h4>
-                <p><span class="badge ${iucn[1]} badge-lg"><i class="fa-solid fa-list-check"></i> IUCN ${PG.util.esc(sp.iucn)} — ${iucn[0]}</span></p>
+                <p><span class="badge ${iucn[1]} badge-lg"><i class="fa-solid fa-list-check"></i> IUCN ${PG.util.esc(sp.iucn)}, ${iucn[0]}</span></p>
                 <h4>Kondisi Lokal</h4>
                 <p>${sp.confirmed_local
-              ? 'Spesies ini <strong>terdokumentasi</strong> di perairan Taman Nasional Komodo. ' + PG.util.esc(sp.presence_note || '')
+              ? 'Catatan pengamatan menunjukkan keberadaan spesies ini di perairan Taman Nasional Komodo. ' + PG.util.esc(sp.presence_note || '')
               : PG.util.esc(sp.presence_note || 'Keberadaan lokal belum terkonfirmasi.')}</p>
               </div>
               <div>

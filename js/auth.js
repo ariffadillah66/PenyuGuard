@@ -1,10 +1,10 @@
 /* ============================================================
- * PenyuGuard — auth.js
+ * PenyuGuard, auth.js
  * Lapisan autentikasi & hak akses (Supabase Auth atau Mode Demonstrasi)
  * ------------------------------------------------------------
  * - Mode PRODUKSI  : Supabase Authentication + tabel profiles + RLS.
  * - Mode DEMO      : autentikasi lokal (localStorage) untuk keperluan
- *                    demonstrasi — SELALU ditandai dengan label demo.
+ *                    demonstrasi, SELALU ditandai dengan label demo.
  * Guard halaman: <body data-require="user|staff|admin" data-auth-area="public|admin">
  * ============================================================ */
 (function () {
@@ -103,7 +103,7 @@
         var res = await this._sb.auth.signInWithPassword({ email: email, password: password });
         if (res.error) throw new Error(this._humanError(res.error.message));
         this.user = await this._loadProfile(res.data.user);
-        await PGStore.log('Login', 'Sistem', 'Login berhasil');
+        await PGStore.log('Masuk', 'Sistem', 'Berhasil masuk');
         return this.user;
       }
       await PGStore.seed();
@@ -115,7 +115,7 @@
       if (h !== demoHash(password)) throw new Error('Kata sandi salah. Coba lagi.');
       this.user = p;
       this._setSession(p.id, !!remember);
-      await PGStore.log('Login', 'Sistem', 'Login berhasil (mode demo)');
+      await PGStore.log('Masuk', 'Sistem', 'Berhasil masuk melalui penyimpanan lokal');
       return p;
     },
 
@@ -149,7 +149,7 @@
       profiles.push(row);
       PGStore._save('profiles', profiles);
       this._setDemoPassword(id, data.password);
-      await PGStore.log('Registrasi akun', id, full + ' (' + email + ') — role: user');
+      await PGStore.log('Registrasi akun', id, full + ' (' + email + '), role: user');
       // auto-login setelah registrasi (mode demo)
       this.user = row;
       this._setSession(id, true);
@@ -178,19 +178,19 @@
       await PGStore.seed();
       var profiles = await PGStore.all('profiles');
       var found = profiles.some(function (x) { return x.email.toLowerCase() === email; });
-      if (!found) throw new Error('Email tidak terdaftar pada sistem (Mode Demonstrasi).');
+      if (!found) throw new Error('Email tidak ditemukan pada akun yang tersimpan di peramban ini.');
       return { demo: true };
     },
 
     demoSetPassword: async function (email, newPassword) {
-      if (PGConfig.isConfigured) throw new Error('Fitur ini hanya tersedia pada mode demonstrasi.');
+      if (PGConfig.isConfigured) throw new Error('Penggantian kata sandi lokal tidak tersedia untuk akun server.');
       if (String(newPassword || '').length < 8) throw new Error('Kata sandi baru minimal 8 karakter.');
       await PGStore.seed();
       var profiles = await PGStore.all('profiles');
       var p = profiles.find(function (x) { return x.email.toLowerCase() === String(email).trim().toLowerCase(); });
       if (!p) throw new Error('Email tidak terdaftar.');
       this._setDemoPassword(p.id, newPassword);
-      await PGStore.log('Ubah data', 'profiles', 'Reset password (demo) untuk ' + email);
+      await PGStore.log('Ubah data', 'profiles', 'Atur ulang kata sandi akun lokal untuk ' + email);
     },
 
     updateProfile: async function (patch) {
@@ -225,13 +225,13 @@
       if (PGConfig.isConfigured && this._sb) {
         var res = await this._sb.auth.updateUser({ password: newPw });
         if (res.error) throw new Error(this._humanError(res.error.message));
-        await PGStore.log('Ubah data', 'profiles', 'Perubahan password akun');
+        await PGStore.log('Ubah data', 'profiles', 'Perubahan kata sandi akun');
         return;
       }
       var h = this._getDemoPassword(this.user.id);
       if (h !== demoHash(currentPw)) throw new Error('Kata sandi saat ini salah.');
       this._setDemoPassword(this.user.id, newPw);
-      await PGStore.log('Ubah data', 'profiles', 'Perubahan password akun (mode demo)');
+      await PGStore.log('Ubah data', 'profiles', 'Perubahan kata sandi akun lokal');
     },
 
     isStaff: function () {
@@ -291,7 +291,7 @@
 
     _humanError: function (msg) {
       var m = String(msg || '').toLowerCase();
-      if (m.indexOf('invalid login credentials') > -1) return 'Email atau password salah.';
+      if (m.indexOf('invalid login credentials') > -1) return 'Email atau kata sandi salah.';
       if (m.indexOf('email not confirmed') > -1) return 'Email belum dikonfirmasi. Periksa kotak masuk Anda.';
       if (m.indexOf('already registered') > -1 || m.indexOf('already exists') > -1) return 'Email sudah terdaftar.';
       if (m.indexOf('rate limit') > -1) return 'Terlalu banyak percobaan. Tunggu beberapa saat lagi.';

@@ -1,5 +1,5 @@
 /* ============================================================
- * PenyuGuard — oceanographic.js
+ * PenyuGuard, oceanographic.js
  * Halaman analitik oseanografi publik (data simulasi demonstrasi).
  * ============================================================ */
 (function () {
@@ -119,7 +119,7 @@
       if (a != null) { xs.push(y); ys.push(a); }
     });
     var sl = slope(xs, ys);
-    var trendVal = '–';
+    var trendVal = 'Belum tersedia';
     if (sl != null) {
       var dec = sl * 10;
       trendVal = (dec >= 0 ? '+' : '−') + fmt1(Math.abs(dec)) + ' °C';
@@ -198,7 +198,7 @@
     var host = byId('sst-corr');
     if (host) {
       host.innerHTML = '<i class="fa-solid fa-braille"></i> Korelasi Pearson r = ' +
-        (r == null || isNaN(r) ? '–' : fmt2(r));
+        (r == null || isNaN(r) ? 'Belum tersedia' : fmt2(r));
     }
     PG.charts.make('ch-sst-scatter', {
       type: 'scatter',
@@ -267,7 +267,7 @@
     map = L.map(host, { scrollWheelZoom: false }).setView([-8.84,119.56], 10);
     L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', {
       maxZoom: 19,
-      attribution: 'Tiles &copy; Esri — Sources: Esri, TomTom, Garmin, FAO, NOAA, USGS, and the GIS User Community'
+      attribution: 'Tiles &copy; Esri, Sources: Esri, TomTom, Garmin, FAO, NOAA, USGS, and the GIS User Community'
     }).addTo(map);
     markerLayer = L.layerGroup().addTo(map);
     fetch(PGRoot() + 'data/sst-rinca.geojson', {cache:'no-store'})
@@ -308,7 +308,7 @@
     markerLayer.clearLayers();
     points.forEach(function(pt){
       var periodText = f.year && f.month ? ymLabel(ymKey(+f.year,+f.month)) : (f.year ? 'Rata-rata tahun ' + f.year : 'Rata-rata seluruh periode');
-      var gridId = pt.id == null ? '–' : String(pt.id).replace(/[&<>"']/g, '');
+      var gridId = pt.id == null ? 'Tidak tersedia' : String(pt.id).replace(/[&<>"']/g, '');
       var popup = '<div class="sst-popup-card">' +
         '<div class="sst-popup-head"><span>NASA JPL MUR · GRID ' + gridId + '</span><strong>Suhu Permukaan Laut</strong></div>' +
         '<div class="sst-popup-body">' +

@@ -1,5 +1,5 @@
 /* ============================================================
- * PenyuGuard — admin/verification.js
+ * PenyuGuard, admin/verification.js
  * Halaman Verifikasi Laporan: statistik, filter, tabel, dan
  * modal pemeriksaan dengan aksi verifikasi lengkap.
  * ------------------------------------------------------------
@@ -37,7 +37,7 @@
     if (!el) return;
     var mode = PGStore.settings.get().publication_mode;
     el.innerHTML = '<i class="fa-solid fa-paper-plane"></i> ' +
-      (mode === 'hold' ? 'Publikasi: Ditahan — diteruskan manual' : 'Publikasi: Langsung diteruskan');
+      (mode === 'hold' ? 'Publikasi: Ditahan, diteruskan manual' : 'Publikasi: Langsung diteruskan');
   }
 
   function renderStats() {
@@ -100,10 +100,10 @@
       columns: [
         { label: 'Nomor', render: function (r) { return '<strong class="text-strong">' + esc(r.report_no) + '</strong>'; } },
         { label: 'Tanggal Kirim', render: function (r) { return esc(PG.util.fmtDateShort(r.created_at)); } },
-        { label: 'Jenis Kejadian', render: function (r) { return esc(r.incident_type || '-'); } },
-        { label: 'Lokasi', render: function (r) { return esc(r.location_name || '-'); } },
+        { label: 'Jenis Kejadian', render: function (r) { return esc(r.incident_type || 'Tidak tersedia'); } },
+        { label: 'Lokasi', render: function (r) { return esc(r.location_name || 'Tidak tersedia'); } },
         { label: 'Pelapor', render: function (r) {
-          return '<div style="line-height:1.35"><strong style="font-size:13.5px">' + esc(r.user_name || '-') + '</strong>' +
+          return '<div style="line-height:1.35"><strong style="font-size:13.5px">' + esc(r.user_name || 'Tidak tersedia') + '</strong>' +
             (r.email ? '<br><small class="text-muted">' + esc(r.email) + '</small>' : '') + '</div>';
         } },
         { label: 'Status', render: function (r) { return PG.util.statusBadge(r.status); } },
@@ -137,18 +137,18 @@
     return '' +
       '<div class="mb-16">' + PG.util.statusBadge(r.status) + '</div>' +
       '<div class="adm-info-grid">' +
-      '  <div><span class="info-label">Pelapor</span><div class="info-value">' + esc(r.user_name || '-') + '</div></div>' +
-      '  <div><span class="info-label">Email Pelapor</span><div class="info-value">' + esc(r.email || '-') + '</div></div>' +
+      '  <div><span class="info-label">Pelapor</span><div class="info-value">' + esc(r.user_name || 'Tidak tersedia') + '</div></div>' +
+      '  <div><span class="info-label">Email Pelapor</span><div class="info-value">' + esc(r.email || 'Tidak tersedia') + '</div></div>' +
       '  <div><span class="info-label">Waktu Kejadian</span><div class="info-value">' + esc(PG.util.fmtDateTime(r.incident_datetime)) + '</div></div>' +
-      '  <div><span class="info-label">Jenis Kejadian</span><div class="info-value">' + esc(r.incident_type || '-') + '</div></div>' +
+      '  <div><span class="info-label">Jenis Kejadian</span><div class="info-value">' + esc(r.incident_type || 'Tidak tersedia') + '</div></div>' +
       '  <div><span class="info-label">Spesies</span><div class="info-value">' + esc(r.species || 'Tidak teridentifikasi') + '</div></div>' +
-      '  <div><span class="info-label">Kondisi Penyu</span><div class="info-value">' + esc(r.condition || '-') + '</div></div>' +
+      '  <div><span class="info-label">Kondisi Penyu</span><div class="info-value">' + esc(r.condition || 'Tidak tersedia') + '</div></div>' +
       '  <div class="span-2"><span class="info-label">Lokasi</span>' +
-      '    <div class="info-value">' + esc(r.location_name || '-') + (coordStr ? ' <span class="text-muted text-sm">' + esc(coordStr) + '</span>' : '') + '</div>' +
+      '    <div class="info-value">' + esc(r.location_name || 'Tidak tersedia') + (coordStr ? ' <span class="text-muted text-sm">' + esc(coordStr) + '</span>' : '') + '</div>' +
       (osm ? '<a href="' + esc(osm) + '" target="_blank" rel="noopener" class="text-sm" style="color:var(--pg-ocean);font-weight:600;text-decoration:none"><i class="fa-solid fa-arrow-up-right-from-square"></i> Lihat di OpenStreetMap</a>' : '') +
       '  </div>' +
       '  <div class="span-2"><span class="info-label">Deskripsi Kejadian</span>' +
-      '    <div class="info-value" style="font-weight:400;line-height:1.7">' + esc(r.description || '-') + '</div></div>' +
+      '    <div class="info-value" style="font-weight:400;line-height:1.7">' + esc(r.description || 'Tidak tersedia') + '</div></div>' +
       '</div>' +
       '<div class="mt-16">' +
       '  <span class="info-label">Foto Bukti</span>' +
@@ -227,7 +227,7 @@
     var row = await PGStore.update('public_reports', r.id, patch);
 
     /* Catat log verifikasi eksplisit */
-    await PGStore.log('Verifikasi laporan', r.report_no, 'Status: ' + act.status + (note ? ' — ' + note : ''));
+    await PGStore.log('Verifikasi laporan', r.report_no, 'Status: ' + act.status + (note ? ', ' + note : ''));
 
     if (act.forward) {
       await forwardApproved(row || Object.assign({}, r, patch));
@@ -242,7 +242,7 @@
   async function forwardApproved(r) {
     var mode = PGStore.settings.get().publication_mode;
     if (mode === 'hold') {
-      PG.toast('Laporan ' + r.report_no + ' disetujui — disimpan, diteruskan manual (mode publikasi: ditahan).', 'info');
+      PG.toast('Laporan ' + r.report_no + ' disetujui, disimpan, diteruskan manual (mode publikasi: ditahan).', 'info');
       return;
     }
 
@@ -281,7 +281,7 @@
       _silent: true
     });
 
-    PG.toast('Laporan ' + r.report_no + ' disetujui & diterbitkan — data diteruskan ke data penyu.', 'success');
+    PG.toast('Laporan ' + r.report_no + ' disetujui & diterbitkan, data diteruskan ke data penyu.', 'success');
   }
 
   /* ==========================================================

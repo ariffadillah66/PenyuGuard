@@ -2,7 +2,7 @@
 <html lang="id">
 <head>
   <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Masuk Admin — PenyuGuard</title>
+  <title>Masuk Admin, PenyuGuard</title>
   <link rel="icon" type="image/png" href="../assets/logo/penyuguard.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -26,14 +26,14 @@
         </div>
       </div>
       <h1>Konsol Administrasi <em>PenyuGuard</em></h1>
-      <p>Kelola verifikasi laporan masyarakat, data penyu, persebaran spasial, hingga konten edukasi konservasi penyu Pulau Rinca — semuanya dari satu tempat.</p>
+      <p>Gunakan konsol ini untuk meninjau laporan, mengelola catatan penyu dan lokasi, serta memperbarui materi edukasi Pulau Rinca.</p>
       <ul class="adm-login-feats">
         <li><i class="fa-solid fa-clipboard-check"></i><span>Verifikasi &amp; publikasi laporan masyarakat</span></li>
         <li><i class="fa-solid fa-turtle"></i><span>Manajemen data penyu</span></li>
         <li><i class="fa-solid fa-map-location-dot"></i><span>Peta &amp; data persebaran spasial</span></li>
         <li><i class="fa-solid fa-shield-halved"></i><span>Kontrol akses peran operator &amp; administrator</span></li>
       </ul>
-      <span class="badge badge-warn badge-lg"><i class="fa-solid fa-user-shield"></i> Area Terbatas — Operator &amp; Administrator</span>
+      <span class="badge badge-warn badge-lg"><i class="fa-solid fa-user-shield"></i> Akses untuk Operator dan Administrator</span>
     </div>
   </aside>
 
@@ -74,11 +74,11 @@
           </form>
 
           <div id="user-notice-actions" style="display:none;margin-top:16px">
-            <a class="btn btn-outline btn-block" href="../index.html"><i class="fa-solid fa-arrow-left"></i> Kembali ke Situs Publik</a>
+            <a class="btn btn-outline btn-block" href="../index.html"><i class="fa-solid fa-arrow-left"></i> Kembali ke situs publik</a>
           </div>
 
           <div class="adm-demo-accounts">
-            <h5><i class="fa-solid fa-flask"></i> Akun Uji Demonstrasi — klik untuk mengisi</h5>
+            <h5><i class="fa-solid fa-circle-info"></i> Akun uji, pilih untuk mengisi formulir</h5>
             <button type="button" class="adm-demo-account" data-email="operator@penyuguard.id">
               <span><strong>operator@penyuguard.id</strong><small>Kata sandi: demo1234</small></span>
               <span class="badge badge-info">Operator</span>
@@ -90,7 +90,7 @@
           </div>
         </div>
       </div>
-      <p class="adm-login-foot">© 2026 PenyuGuard • Mode Demonstrasi</p>
+      <p class="adm-login-foot">© 2026 PenyuGuard</p>
     </div>
   </section>
 </div>
@@ -168,7 +168,7 @@
         $('#login-email').value = b.getAttribute('data-email');
         $('#login-password').value = 'demo1234';
         hideError();
-        toast('Kredensial demo diisi — klik Masuk untuk melanjutkan.', 'info');
+        toast('Akun uji terisi, klik Masuk untuk melanjutkan.', 'info');
       });
     });
 
@@ -192,7 +192,7 @@
         showError('Akun tidak memiliki akses ke area admin.');
         await PGAuth.logout();
       } catch (err) {
-        showError(err && err.message ? err.message : 'Login gagal. Silakan coba lagi.');
+        showError(err && err.message ? err.message : 'Gagal masuk. Periksa email dan kata sandi, lalu coba lagi.');
       } finally {
         btn.disabled = false;
         btn.innerHTML = '<i class="fa-solid fa-right-to-bracket"></i> Masuk ke Konsol Admin';

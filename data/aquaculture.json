@@ -1,7 +1,7 @@
 [
  {
   "id": "aqua_001",
-  "name": "Budidaya Rumput Laut — Loh Wenci",
+  "name": "Budidaya Rumput Laut, Loh Wenci",
   "village": "Kampung Rinca",
   "lat": -8.7045,
   "lng": 119.7412,
@@ -10,11 +10,11 @@
   "production_actual_kg": 5120,
   "price_per_kg": 11000,
   "group": "Kelompok Rumput Laut Wenci Jaya",
-  "notes": "Titik budidaya rumput laut (Kappaphycus alvarezii) — data simulasi demonstrasi."
+  "notes": "Titik budidaya rumput laut (Kappaphycus alvarezii), catatan contoh."
  },
  {
   "id": "aqua_002",
-  "name": "Budidaya Rumput Laut — Teluk Wainilu",
+  "name": "Budidaya Rumput Laut, Teluk Wainilu",
   "village": "Kampung Rinca",
   "lat": -8.7438,
   "lng": 119.7478,
@@ -23,11 +23,11 @@
   "production_actual_kg": 3570,
   "price_per_kg": 10500,
   "group": "Kelompok Wainilu Sejahtera",
-  "notes": "Titik budidaya rumput laut (Kappaphycus alvarezii) — data simulasi demonstrasi."
+  "notes": "Titik budidaya rumput laut (Kappaphycus alvarezii), catatan contoh."
  },
  {
   "id": "aqua_003",
-  "name": "Budidaya Rumput Laut — Pulau Kode",
+  "name": "Budidaya Rumput Laut, Pulau Kode",
   "village": "Kampung Komodo",
   "lat": -8.7862,
   "lng": 119.7071,
@@ -36,11 +36,11 @@
   "production_actual_kg": 2914,
   "price_per_kg": 12000,
   "group": "Kelompok Kode Bahari",
-  "notes": "Titik budidaya rumput laut (Kappaphycus alvarezii) — data simulasi demonstrasi."
+  "notes": "Titik budidaya rumput laut (Kappaphycus alvarezii), catatan contoh."
  },
  {
   "id": "aqua_004",
-  "name": "Budidaya Rumput Laut — Loh Dasami",
+  "name": "Budidaya Rumput Laut, Loh Dasami",
   "village": "Kampung Rinca",
   "lat": -8.7718,
   "lng": 119.6923,
@@ -49,11 +49,11 @@
   "production_actual_kg": 5850,
   "price_per_kg": 9800,
   "group": "Kelompok Dasami Lestari",
-  "notes": "Titik budidaya rumput laut (Kappaphycus alvarezii) — data simulasi demonstrasi."
+  "notes": "Titik budidaya rumput laut (Kappaphycus alvarezii), catatan contoh."
  },
  {
   "id": "aqua_005",
-  "name": "Budidaya Rumput Laut — Kampung Komodo",
+  "name": "Budidaya Rumput Laut, Kampung Komodo",
   "village": "Kampung Komodo",
   "lat": -8.5789,
   "lng": 119.4938,
@@ -62,11 +62,11 @@
   "production_actual_kg": 5040,
   "price_per_kg": 11500,
   "group": "Kelompok Komodo Makmur",
-  "notes": "Titik budidaya rumput laut (Kappaphycus alvarezii) — data simulasi demonstrasi."
+  "notes": "Titik budidaya rumput laut (Kappaphycus alvarezii), catatan contoh."
  },
  {
   "id": "aqua_006",
-  "name": "Budidaya Rumput Laut — Gili Motang",
+  "name": "Budidaya Rumput Laut, Gili Motang",
   "village": "Gili Motang",
   "lat": -8.8402,
   "lng": 119.7089,
@@ -75,11 +75,11 @@
   "production_actual_kg": 1800,
   "price_per_kg": 10800,
   "group": "Kelompok Motang Bahari",
-  "notes": "Titik budidaya rumput laut (Kappaphycus alvarezii) — data simulasi demonstrasi."
+  "notes": "Titik budidaya rumput laut (Kappaphycus alvarezii), catatan contoh."
  },
  {
   "id": "aqua_007",
-  "name": "Budidaya Rumput Laut — Pulau Tengah Kecil",
+  "name": "Budidaya Rumput Laut, Pulau Tengah Kecil",
   "village": "Pulau Tengah Kecil",
   "lat": -8.7355,
   "lng": 119.7701,
@@ -88,11 +88,11 @@
   "production_actual_kg": 3315,
   "price_per_kg": 10200,
   "group": "Kelompok Tengah Kecil Baru",
-  "notes": "Titik budidaya rumput laut (Kappaphycus alvarezii) — data simulasi demonstrasi."
+  "notes": "Titik budidaya rumput laut (Kappaphycus alvarezii), catatan contoh."
  },
  {
   "id": "aqua_008",
-  "name": "Budidaya Rumput Laut — Sabolon Kecil",
+  "name": "Budidaya Rumput Laut, Sabolon Kecil",
   "village": "Sabolon Kecil",
   "lat": -8.6108,
   "lng": 119.7476,
@@ -101,6 +101,6 @@
   "production_actual_kg": 5780,
   "price_per_kg": 12500,
   "group": "Kelompok Sabolon Maju",
-  "notes": "Titik budidaya rumput laut (Kappaphycus alvarezii) — data simulasi demonstrasi."
+  "notes": "Titik budidaya rumput laut (Kappaphycus alvarezii), catatan contoh."
  }
 ]

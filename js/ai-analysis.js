@@ -48,9 +48,9 @@ document.addEventListener('DOMContentLoaded', async function () {
     try {
       var res = await fetch(RAILWAY_API_URL + '/api/health');
       if (!res.ok) throw new Error('HTTP ' + res.status);
-      setStatus('Layanan AI Aktif · YOLOv8 + ArUco + VBGF', true);
+      setStatus('Layanan analisis tersedia', true);
     } catch (e) {
-      setStatus('Layanan AI tidak merespons — periksa koneksi atau status server', false);
+      setStatus('Layanan AI tidak merespons, periksa koneksi atau status server', false);
     }
   }
 
@@ -242,7 +242,7 @@ document.addEventListener('DOMContentLoaded', async function () {
     btnTriggerPaste.addEventListener('click', async function () {
       var pasted = await readImageFromClipboard();
       if (!pasted) {
-        PG.toast('Tidak ada gambar di clipboard atau browser memblokir akses. Tekan Ctrl+V langsung.', 'warn');
+        PG.toast('Tidak ada gambar di papan klip atau akses dibatasi peramban. Tekan Ctrl+V untuk menempelkan gambar.', 'warn');
       }
     });
   }
@@ -293,22 +293,22 @@ document.addEventListener('DOMContentLoaded', async function () {
     }
 
     if (!apiRes.detected || !apiRes.turtles || apiRes.turtles.length === 0) {
-      statusBadge.textContent = 'Penyu Tidak Terdeteksi (ambang keyakinan ≥ 75%)';
+      statusBadge.textContent = 'Kandidat penyu tidak terdeteksi';
       statusBadge.className = 'badge badge-warn badge-lg';
       document.getElementById('species-value').textContent = 'Tidak Terdeteksi';
-      document.getElementById('species-scientific').textContent = 'Pastikan objek utama adalah penyu laut';
+      document.getElementById('species-scientific').textContent = 'Model tidak menemukan kandidat penyu pada foto ini';
       document.getElementById('confidence-value').textContent = '0%';
       document.getElementById('aruco-status-text').textContent = apiRes.marker_found ? 'Terdeteksi (' + apiRes.cm_per_pixel + ' cm/px)' : 'Tidak ditemukan';
-      document.getElementById('scl-value').textContent = '–';
-      document.getElementById('age-value').textContent = '–';
-      document.getElementById('stage-value').textContent = '–';
-      document.getElementById('ai-limitation').textContent = 'Penyu belum terdeteksi dengan tingkat keyakinan minimal 75%. Coba gunakan foto yang menampilkan penyu dengan jelas.';
+      document.getElementById('scl-value').textContent = 'Belum tersedia';
+      document.getElementById('age-value').textContent = 'Belum tersedia';
+      document.getElementById('stage-value').textContent = 'Belum tersedia';
+      document.getElementById('ai-limitation').textContent = 'Model tidak menemukan kandidat penyu pada foto ini. Coba foto yang lebih jelas dan konfirmasikan hasil analisis bersama petugas.';
       save.disabled = true;
     } else {
       var t = apiRes.turtles[0];
       statusBadge.textContent = apiRes.turtles.length > 1
-        ? 'Terdeteksi ' + apiRes.turtles.length + ' Penyu'
-        : 'Penyu Terdeteksi';
+        ? 'Kandidat penyu terdeteksi: ' + apiRes.turtles.length
+        : 'Kandidat penyu terdeteksi';
       statusBadge.className = 'badge badge-success badge-lg';
 
       document.getElementById('species-value').textContent = t.common_name;
@@ -320,13 +320,13 @@ document.addEventListener('DOMContentLoaded', async function () {
         document.getElementById('scl-value').textContent = t.est_length_cm + ' cm';
         document.getElementById('age-value').textContent = t.est_age;
         document.getElementById('stage-value').textContent = t.stage;
-        document.getElementById('ai-limitation').textContent = 'Estimasi panjang karapas dan usia dihitung menggunakan kalibrasi ArUco Marker dan kurva pertumbuhan Von Bertalanffy (Ramirez et al., 2021).';
+        document.getElementById('ai-limitation').textContent = 'Panjang karapas merupakan estimasi dari skala foto. Nilai usia dan fase hidup memakai parameter VBGF asumsi awal, bukan umur kronologis atau parameter lokal terverifikasi. Tinjau hasil bersama petugas.';
       } else {
         document.getElementById('aruco-status-text').textContent = 'Tidak ada marker di foto';
         document.getElementById('scl-value').textContent = 'Memerlukan marker ArUco';
         document.getElementById('age-value').textContent = 'Memerlukan marker ArUco';
         document.getElementById('stage-value').textContent = 'Memerlukan marker ArUco';
-        document.getElementById('ai-limitation').textContent = 'Identifikasi spesies tetap berjalan tanpa marker. Sertakan ArUco Marker di samping penyu untuk mengestimasi panjang karapas, fase hidup, dan usia.';
+        document.getElementById('ai-limitation').textContent = 'Tanpa marker, panjang karapas tidak dapat diestimasi. Jika marker tersedia, nilai panjang tetap dipengaruhi posisi, bidang, dan kualitas foto. Estimasi usia memakai parameter asumsi awal dan bukan umur kronologis.';
       }
       save.disabled = false;
     }
@@ -375,7 +375,7 @@ document.addEventListener('DOMContentLoaded', async function () {
   save.addEventListener('click', async function () {
     if (!state.result || !state.result.detected || state.saved) return;
     if (!PGAuth.user) {
-      PG.toast('Silakan login terlebih dahulu untuk menyimpan hasil ke riwayat.', 'warn');
+      PG.toast('Masuk untuk menyimpan hasil ke riwayat.', 'warn');
       window.location.href = ROOT + 'pages/login.html?next=ai-analysis.html';
       return;
     }
@@ -410,7 +410,7 @@ document.addEventListener('DOMContentLoaded', async function () {
     }
   });
 
-  function esc(v) { return U.esc(v == null ? '—' : String(v)); }
+  function esc(v) { return U.esc(v == null ? 'Tidak tersedia' : String(v)); }
 
   // --- RENDER TABEL RIWAYAT ANALISIS ---
   async function renderHistory() {
@@ -420,7 +420,7 @@ document.addEventListener('DOMContentLoaded', async function () {
         'fa-right-to-bracket',
         'Masuk untuk melihat riwayat',
         'Riwayat analisis AI tersimpan per akun pengguna.',
-        '<a class="btn btn-primary" href="' + ROOT + 'pages/login.html?next=ai-analysis.html">Login Sekarang</a>'
+        '<a class="btn btn-primary" href="' + ROOT + 'pages/login.html?next=ai-analysis.html">Masuk</a>'
       );
       return;
     }
@@ -441,9 +441,9 @@ document.addEventListener('DOMContentLoaded', async function () {
     rows.forEach(function (r) {
       var meta = {};
       try { meta = JSON.parse(r.note || '{}'); } catch (_) {}
-      var confText = typeof r.confidence === 'number' ? (r.confidence * 100).toFixed(1) + '%' : '—';
+      var confText = typeof r.confidence === 'number' ? (r.confidence * 100).toFixed(1) + '%' : 'Tidak tersedia';
       var cmText = typeof r.estimated_carapace_cm === 'number' ? r.estimated_carapace_cm + ' cm' : 'Tanpa marker';
-      var ageText = meta.est_age || '—';
+      var ageText = meta.est_age || 'Tidak tersedia';
       var thumbHtml = r.thumb
         ? '<img src="' + esc(r.thumb) + '" alt="thumb" style="width:48px;height:36px;object-fit:cover;border-radius:6px;vertical-align:middle;margin-right:8px">'
         : '';
